@@ -6,7 +6,7 @@
         <span class="blade-spine__open fa fa-angle-double-right" aria-hidden="true"></span>
     </button>
     <div class="blade-wrapper" va-blade='blade'>
-        <header class="blade-head" ng-class="{'blade-head__no-toolbar': hasNoToolbar(), '__error': blade.error}">
+        <header class="blade-head" ng-class="{'blade-head__no-toolbar': hasNoToolbar(), 'blade-head__error': blade.error}">
             <div class="blade-status" ng-if="blade.error || blade.isLoading" ng-class="{'__error': blade.error}">
                 <div class="status-message" ng-if="blade.error">
                     <div class="error-icon-container">
