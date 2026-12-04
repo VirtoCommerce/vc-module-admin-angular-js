@@ -1,7 +1,15 @@
 angular.module('platformWebApp')
-    .controller('platformWebApp.accountRolesListController', ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService', function ($scope, bladeNavigationService, dialogService) {
+    .controller('platformWebApp.accountRolesListController', ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService', 'platformWebApp.roleAssignmentPolicy', function ($scope, bladeNavigationService, dialogService, roleAssignmentPolicy) {
         var blade = $scope.blade;
-        blade.updatePermission = 'platform:security:update';
+        blade.updatePermission = roleAssignmentPolicy.permissionName;
+
+        // roles outside the signed-in user's scope can't be removed either
+        var policy = null;
+        roleAssignmentPolicy.load().then(function (result) { policy = result; });
+
+        function isRemovable(role) {
+            return !policy || policy.isAssignable(role.name, [blade.currentEntity && blade.currentEntity.userType]);
+        }
 
         function initializeBlade(data) {
             blade.currentEntity = data;
@@ -25,7 +33,8 @@ angular.module('platformWebApp')
         };
 
         function isItemsChecked() {
-            return _.any(blade.currentEntities, function (x) { return x.$selected; });
+            var selected = _.filter(blade.currentEntities, function (x) { return x.$selected; });
+            return selected.length > 0 && _.all(selected, isRemovable);
         }
 
         function deleteChecked() {
@@ -37,7 +46,9 @@ angular.module('platformWebApp')
         }
 
         $scope.delete = function (index) {
-            blade.currentEntities.splice(index, 1);
+            if (isRemovable(blade.currentEntities[index])) {
+                blade.currentEntities.splice(index, 1);
+            }
         };
 
         blade.headIcon = 'fas fa-key';

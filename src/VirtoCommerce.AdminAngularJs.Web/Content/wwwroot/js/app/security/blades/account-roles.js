@@ -1,5 +1,5 @@
 angular.module('platformWebApp')
-    .controller('platformWebApp.accountRolesController', ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService', 'platformWebApp.roles', function ($scope, bladeNavigationService, dialogService, roles) {
+    .controller('platformWebApp.accountRolesController', ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService', 'platformWebApp.roles', 'platformWebApp.roleAssignmentPolicy', function ($scope, bladeNavigationService, dialogService, roles, roleAssignmentPolicy) {
         var blade = $scope.blade;
         blade.headIcon = 'fas fa-key';
 
@@ -19,12 +19,16 @@ angular.module('platformWebApp')
 
         function initializeBlade(data) {
             blade.data = data;
-            loadAllRoles(0, [], function (loadedRoles) {
-                var allRoles = angular.copy(loadedRoles);
-                blade.currentEntities = _.filter(allRoles, function (x) {
-                    return _.all(data.roles, function (curr) { return curr.id !== x.id; });
+            roleAssignmentPolicy.load().then(function (policy) {
+                loadAllRoles(0, [], function (loadedRoles) {
+                    var allRoles = angular.copy(loadedRoles);
+                    // only the roles the signed-in user may assign to this account
+                    blade.currentEntities = _.filter(allRoles, function (x) {
+                        return _.all(data.roles, function (curr) { return curr.id !== x.id; }) &&
+                            policy.isAssignable(x.name, [data.userType]);
+                    });
+                    blade.isLoading = false;
                 });
-                blade.isLoading = false;
             });
         }
 
