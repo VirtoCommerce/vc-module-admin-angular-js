@@ -3,10 +3,24 @@ angular.module('platformWebApp')
         var blade = $scope.blade;
         blade.headIcon = 'fas fa-key';
 
+        var pageSize = 100;
+
+        // Page by page: the platform rejects searches whose skip + take exceeds Crud:MaxResultWindow
+        function loadAllRoles(skip, loadedRoles, callback) {
+            roles.search({ skip: skip, take: pageSize }, function (result) {
+                var allRoles = loadedRoles.concat(result.results);
+                if (result.results.length === pageSize && allRoles.length < result.totalCount) {
+                    loadAllRoles(skip + pageSize, allRoles, callback);
+                } else {
+                    callback(allRoles);
+                }
+            });
+        }
+
         function initializeBlade(data) {
             blade.data = data;
-            roles.search({ take: 10000 }, function (result) {
-                var allRoles = angular.copy(result.results);
+            loadAllRoles(0, [], function (loadedRoles) {
+                var allRoles = angular.copy(loadedRoles);
                 blade.currentEntities = _.filter(allRoles, function (x) {
                     return _.all(data.roles, function (curr) { return curr.id !== x.id; });
                 });
