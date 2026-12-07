@@ -1223,7 +1223,7 @@
     "platform:security:read": "ユーザーとロールの詳細を表示",
     "platform:security:create": "新しいユーザーを作成",
     "platform:security:access": "メインメニューでセキュリティを表示",
-    "platform:security:update": "ユーザーを変更（ロール、アカウントの種類、管理者には個別の権限が必要）",
+    "platform:security:update": "ユーザーの変更（ユーザーのロールやアカウント種別、または管理者アカウントの変更には別の権限が必要です）",
     "platform:security:delete": "ユーザーを削除",
     "platform:security:roles:create": "ロールを作成",
     "platform:security:roles:update": "ロールとその権限を変更",

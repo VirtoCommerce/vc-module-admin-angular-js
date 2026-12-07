@@ -1225,7 +1225,7 @@
     "platform:security:read": "Просмотр деталей пользователей и ролей",
     "platform:security:create": "Создание пользователей",
     "platform:security:access": "Просмотр безопасности в главном меню",
-    "platform:security:update": "Изменение пользователей (для ролей, типа аккаунта и администраторов нужны отдельные права)",
+    "platform:security:update": "Изменение пользователей (для изменения ролей или типа аккаунта пользователя, а также аккаунта администратора нужны отдельные права)",
     "platform:security:delete": "Удаление пользователей",
     "platform:security:roles:create": "Создание ролей",
     "platform:security:roles:update": "Изменение ролей и их прав",

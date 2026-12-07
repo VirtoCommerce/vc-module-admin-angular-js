@@ -1223,7 +1223,7 @@
     "platform:security:read": "查看用户和角色详情",
     "platform:security:create": "创建新用户",
     "platform:security:access": "在主菜单中查看安全设置",
-    "platform:security:update": "更改用户（角色、账户类型和管理员需要单独的权限）",
+    "platform:security:update": "修改用户（修改用户的角色或账户类型，或修改管理员账户，需要单独的权限）",
     "platform:security:delete": "删除用户",
     "platform:security:roles:create": "创建角色",
     "platform:security:roles:update": "更改角色及其权限",

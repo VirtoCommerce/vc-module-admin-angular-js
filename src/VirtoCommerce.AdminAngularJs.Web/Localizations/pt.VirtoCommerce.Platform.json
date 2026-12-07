@@ -1223,7 +1223,7 @@
     "platform:security:read": "Visualizar detalhes de usuários e funções",
     "platform:security:create": "Criar novos usuários",
     "platform:security:access": "Visualizar segurança no menu principal",
-    "platform:security:update": "Alterar usuários (funções, tipo de conta e administradores exigem permissões próprias)",
+    "platform:security:update": "Alterar usuários (alterar as funções ou o tipo de conta de um usuário, ou uma conta de administrador, requer uma permissão separada)",
     "platform:security:delete": "Excluir usuários",
     "platform:security:roles:create": "Criar funções",
     "platform:security:roles:update": "Alterar funções e suas permissões",

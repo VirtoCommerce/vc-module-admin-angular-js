@@ -1223,7 +1223,7 @@
     "platform:security:read": "Ver detalles de usuarios y roles",
     "platform:security:create": "Crear nuevos usuarios",
     "platform:security:access": "Ver seguridad en el menú principal",
-    "platform:security:update": "Cambiar usuarios (los roles, el tipo de cuenta y los administradores requieren permisos propios)",
+    "platform:security:update": "Cambiar usuarios (cambiar los roles o el tipo de cuenta de un usuario, o una cuenta de administrador, requiere un permiso aparte)",
     "platform:security:delete": "Eliminar usuarios",
     "platform:security:roles:create": "Crear roles",
     "platform:security:roles:update": "Cambiar roles y sus permisos",

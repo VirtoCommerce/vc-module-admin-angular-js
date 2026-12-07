@@ -1225,7 +1225,7 @@
     "platform:security:read": "Benutzer- und Rollendetails anzeigen",
     "platform:security:create": "Neue Benutzer erstellen",
     "platform:security:access": "Sicherheit im Hauptmenü anzeigen",
-    "platform:security:update": "Benutzer ändern (Rollen, Kontotyp und Administratoren erfordern eigene Berechtigungen)",
+    "platform:security:update": "Benutzer ändern (das Ändern der Rollen oder des Kontotyps eines Benutzers oder eines Administratorkontos erfordert eine separate Berechtigung)",
     "platform:security:delete": "Benutzer löschen",
     "platform:security:roles:create": "Rollen erstellen",
     "platform:security:roles:update": "Rollen und ihre Berechtigungen ändern",

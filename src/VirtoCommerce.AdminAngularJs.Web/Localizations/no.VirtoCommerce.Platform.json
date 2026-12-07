@@ -1224,7 +1224,7 @@
     "platform:security:read": "Vis bruker- og rolledetaljer",
     "platform:security:create": "Opprett nye brukere",
     "platform:security:access": "Vis sikkerhet i hovedmenyen",
-    "platform:security:update": "Endre brukere (roller, kontotype og administratorer krever egne tillatelser)",
+    "platform:security:update": "Endre brukere (å endre en brukers roller eller kontotype, eller en administratorkonto, krever en egen tillatelse)",
     "platform:security:delete": "Slett brukere",
     "platform:security:roles:create": "Opprett roller",
     "platform:security:roles:update": "Endre roller og tillatelsene deres",

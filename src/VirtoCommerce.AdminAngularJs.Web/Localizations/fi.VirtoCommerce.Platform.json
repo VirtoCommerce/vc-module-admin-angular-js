@@ -1224,7 +1224,7 @@
     "platform:security:read": "Näytä käyttäjä- ja roolitiedot",
     "platform:security:create": "Luo uusia käyttäjiä",
     "platform:security:access": "Näytä turvallisuus päävalikossa",
-    "platform:security:update": "Muokkaa käyttäjiä (roolit, tilityyppi ja ylläpitäjät vaativat omat oikeutensa)",
+    "platform:security:update": "Muokkaa käyttäjiä (käyttäjän roolien tai tilityypin taikka ylläpitäjän tilin muuttaminen vaatii erillisen oikeuden)",
     "platform:security:delete": "Poista käyttäjiä",
     "platform:security:roles:create": "Luo rooleja",
     "platform:security:roles:update": "Muokkaa rooleja ja niiden oikeuksia",
