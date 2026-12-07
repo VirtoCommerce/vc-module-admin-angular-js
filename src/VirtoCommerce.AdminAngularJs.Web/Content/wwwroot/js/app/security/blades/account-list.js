@@ -1,10 +1,11 @@
 angular.module('platformWebApp')
 .controller('platformWebApp.accountListController', ['$scope', 'platformWebApp.accounts', 'platformWebApp.dialogService', 'platformWebApp.uiGridHelper',
                                                      'platformWebApp.bladeNavigationService', 'platformWebApp.bladeUtils', 'platformWebApp.settings',
-                                                     'platformWebApp.roles', 'platformWebApp.clipboardService',
-function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService, bladeUtils, settings, roles, clipboardService) {
+                                                     'platformWebApp.roles', 'platformWebApp.clipboardService', 'platformWebApp.roleAssignmentPolicy',
+function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService, bladeUtils, settings, roles, clipboardService, roleAssignmentPolicy) {
     $scope.uiGridConstants = uiGridHelper.uiGridConstants;
     var blade = $scope.blade;
+    roleAssignmentPolicy.load().then(function (policy) { $scope.rolePolicy = policy; });
 
     // --- Filter state (must be initialized before blade.refresh) ---
 
@@ -198,7 +199,9 @@ function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService,
             name: "platform.commands.delete", icon: 'fas fa-trash-alt',
             executeMethod: function () { $scope.deleteList($scope.gridApi.selection.getSelectedRows()); },
             canExecuteMethod: function () {
-                return $scope.gridApi && _.any($scope.gridApi.selection.getSelectedRows());
+                var rows = $scope.gridApi ? $scope.gridApi.selection.getSelectedRows() : [];
+                // only accounts the signed-in user may manage: the platform refuses the others
+                return _.any(rows) && (!$scope.rolePolicy || _.all(rows, $scope.rolePolicy.canManage));
             },
             permission: 'platform:security:delete'
         }

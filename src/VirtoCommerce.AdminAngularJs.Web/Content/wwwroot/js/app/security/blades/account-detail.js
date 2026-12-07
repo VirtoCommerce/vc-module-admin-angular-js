@@ -1,6 +1,6 @@
 angular.module('platformWebApp').controller('platformWebApp.accountDetailController', [
-    '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.metaFormsService', 'platformWebApp.accounts', 'platformWebApp.authService', 'platformWebApp.signInMethodService',
-    function ($scope, bladeNavigationService, metaFormsService, accounts, authService, signInMethodService) {
+    '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.metaFormsService', 'platformWebApp.accounts', 'platformWebApp.authService', 'platformWebApp.signInMethodService', 'platformWebApp.roleAssignmentPolicy',
+    function ($scope, bladeNavigationService, metaFormsService, accounts, authService, signInMethodService, roleAssignmentPolicy) {
         var blade = $scope.blade;
         blade.updatePermission = 'platform:security:update';
         blade.isLinkSent = false;
@@ -21,6 +21,13 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
 
         function setToolbarCommands() {
 
+            // an account the signed-in user may not manage (an administrator, or roles it could not assign) gets no commands:
+            // the platform refuses them anyway
+            if (blade.canManage === false) {
+                blade.toolbarCommands = [];
+                return;
+            }
+
             let filteredCommands = commands.filter((item) => item.meta !== blade.accountLockedState);
 
             if (!blade.isPasswordLoginEnabled || !blade.isPasswordChangeEnabled) {
@@ -39,6 +46,13 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
 
             blade.currentEntity = angular.copy(data);
             blade.origEntity = data;
+            // changing the account type of an existing user needs its own permission
+            blade.accountTypeReadOnly = !authService.checkPermission('platform:security:update:accounttype');
+            roleAssignmentPolicy.load().then(function (policy) {
+                blade.canManage = policy.canManage(blade.currentEntity);
+                blade.accountTypeReadOnly = blade.accountTypeReadOnly || !blade.canManage;
+                setToolbarCommands();
+            });
             isAccountlocked(blade.currentEntity.id)
                 .then(function (isAccountlockedResult) {
                     blade.accountIsLocked = isAccountlockedResult.locked;
