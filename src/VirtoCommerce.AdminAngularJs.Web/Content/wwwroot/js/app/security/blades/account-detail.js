@@ -1,6 +1,6 @@
 angular.module('platformWebApp').controller('platformWebApp.accountDetailController', [
-    '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.metaFormsService', 'platformWebApp.accounts', 'platformWebApp.authService', 'platformWebApp.signInMethodService', 'platformWebApp.roleAssignmentPolicy',
-    function ($scope, bladeNavigationService, metaFormsService, accounts, authService, signInMethodService, roleAssignmentPolicy) {
+    '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.metaFormsService', 'platformWebApp.accounts', 'platformWebApp.authService', 'platformWebApp.signInMethodService', 'platformWebApp.roleAssignmentPolicy', 'platformWebApp.accountOptions',
+    function ($scope, bladeNavigationService, metaFormsService, accounts, authService, signInMethodService, roleAssignmentPolicy, accountOptions) {
         var blade = $scope.blade;
         blade.updatePermission = 'platform:security:update';
         blade.isLinkSent = false;
@@ -48,6 +48,10 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
             blade.origEntity = data;
             // changing the account type of an existing user needs its own permission
             blade.accountTypeReadOnly = !authService.checkPermission('platform:security:update:accounttype');
+            accountOptions.load().then(function (options) {
+                blade.accountTypeItems = options ? options.accountTypes : [];
+                blade.accountStatusItems = options ? options.accountStatuses : [];
+            });
             roleAssignmentPolicy.load().then(function (policy) {
                 blade.canManage = policy.canManage(blade.currentEntity);
                 blade.accountTypeReadOnly = blade.accountTypeReadOnly || !blade.canManage;
@@ -105,8 +109,10 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
                     blade.refresh(true);
                 }
                 else {
-                    bladeNavigationService.setError(result.errors.join(), blade);
+                    bladeNavigationService.setError(result.errors.join(' '), blade);
                 }
+            }, function (error) {
+                bladeNavigationService.setError(error, blade);
             });
         };
 

@@ -13,22 +13,20 @@
 </div>
 
 <script type="text/ng-template" id="statusSelector.html">
-  <va-setting-value-select blade="blade"
-                           label="'platform.blades.account-detail.labels.status' | translate"
-                           placeholder="'platform.blades.account-detail.placeholders.status' | translate"
-                           setting="'VirtoCommerce.Other.AccountStatuses'"
-                           ng-model="blade.currentEntity.status"
-                           allow-clear></va-setting-value-select>
+  <va-account-option-select items="blade.accountStatusItems"
+                             label="'platform.blades.account-detail.labels.status' | translate"
+                             placeholder="'platform.blades.account-detail.placeholders.status' | translate"
+                             ng-model="blade.currentEntity.status"
+                             disabled="blade.canManage === false"
+                             allow-clear="true"></va-account-option-select>
 </script>
 
 <script type="text/ng-template" id="accountTypeSelector.html">
-  <va-setting-value-select blade="blade"
-                           label="'platform.blades.account-detail.labels.account-type' | translate"
-                           placeholder="'platform.blades.account-detail.placeholders.account-type' | translate"
-                           setting="'VirtoCommerce.Platform.Security.AccountTypes'"
-                           ng-model="blade.currentEntity.userType"
-                           disabled="blade.accountTypeReadOnly"
-                           allow-clear></va-setting-value-select>
+  <va-account-option-select items="blade.accountTypeItems"
+                             label="'platform.blades.account-detail.labels.account-type' | translate"
+                             placeholder="'platform.blades.account-detail.placeholders.account-type' | translate"
+                             ng-model="blade.currentEntity.userType"
+                             disabled="blade.accountTypeReadOnly"></va-account-option-select>
 </script>
 
 <script type="text/ng-template" id="accountInfo.html">

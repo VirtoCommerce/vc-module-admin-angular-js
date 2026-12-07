@@ -3,13 +3,15 @@ angular.module('platformWebApp')
         var blade = $scope.blade;
         blade.updatePermission = roleAssignmentPolicy.permissionName;
 
-        // roles outside the signed-in user's scope can't be removed either
+        // A role may be removed only when the signed-in user may assign it: see roleAssignmentPolicy
         var policy = null;
         roleAssignmentPolicy.load().then(function (result) { policy = result; });
 
         function isRemovable(role) {
-            return !policy || policy.isAssignable(role.name, [blade.currentEntity && blade.currentEntity.userType]);
+            return !policy || policy.canAssignRole(role, [blade.currentEntity && blade.currentEntity.userType]);
         }
+
+        $scope.isRemovable = isRemovable;
 
         function initializeBlade(data) {
             blade.currentEntity = data;

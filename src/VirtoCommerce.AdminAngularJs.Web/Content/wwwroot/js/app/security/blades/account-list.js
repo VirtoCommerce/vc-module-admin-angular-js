@@ -1,8 +1,8 @@
 angular.module('platformWebApp')
 .controller('platformWebApp.accountListController', ['$scope', 'platformWebApp.accounts', 'platformWebApp.dialogService', 'platformWebApp.uiGridHelper',
                                                      'platformWebApp.bladeNavigationService', 'platformWebApp.bladeUtils', 'platformWebApp.settings',
-                                                     'platformWebApp.roles', 'platformWebApp.clipboardService', 'platformWebApp.roleAssignmentPolicy',
-function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService, bladeUtils, settings, roles, clipboardService, roleAssignmentPolicy) {
+                                                     'platformWebApp.roles', 'platformWebApp.clipboardService', 'platformWebApp.roleAssignmentPolicy', 'platformWebApp.accountOptions',
+function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService, bladeUtils, settings, roles, clipboardService, roleAssignmentPolicy, accountOptions) {
     $scope.uiGridConstants = uiGridHelper.uiGridConstants;
     var blade = $scope.blade;
     roleAssignmentPolicy.load().then(function (policy) { $scope.rolePolicy = policy; });
@@ -127,7 +127,7 @@ function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService,
             $scope.pageSettings.totalItems = data.totalCount;
             blade.currentEntities = data.results;
         }, function (error) {
-            bladeNavigationService.setError('Error ' + error.status, blade);
+            bladeNavigationService.setError(error, blade);
         });
     };
 
@@ -157,7 +157,9 @@ function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService,
                 if (remove) {
                     bladeNavigationService.closeChildrenBlades(blade, function () {
                         var itemIds = _.pluck(selection, 'userName');
-                        accounts.remove({ names: itemIds }, blade.refresh);
+                        accounts.remove({ names: itemIds }, blade.refresh, function (error) {
+                            bladeNavigationService.setError(error, blade);
+                        });
                     });
                 }
             }
@@ -213,11 +215,9 @@ function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService,
     blade.accountStatuses = [];
     blade.roles = [];
 
-    settings.get({ id: 'VirtoCommerce.Platform.Security.AccountTypes' }, function (setting) {
-        blade.accountTypes = setting.allowedValues || [];
-    });
-    settings.get({ id: 'VirtoCommerce.Other.AccountStatuses' }, function (setting) {
-        blade.accountStatuses = setting.allowedValues || [];
+    accountOptions.load().then(function (options) {
+        blade.accountTypes = options ? _.pluck(options.accountTypes, 'key') : [];
+        blade.accountStatuses = options ? _.pluck(options.accountStatuses, 'key') : [];
     });
     roles.search({ take: 1000 }, function (data) {
         blade.roles = data.results || [];

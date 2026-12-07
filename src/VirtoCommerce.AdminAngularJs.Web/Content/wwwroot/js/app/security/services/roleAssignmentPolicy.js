@@ -1,47 +1,85 @@
-// Which roles the signed-in user may assign or remove, read from the scopes of the permission
-// platform:security:update:role in the user's own roles (the platform checks the same rules on save):
-// RoleScope - only these roles (by name); AccountTypeScope - only for users of these account types.
-// A role is allowed when one grant of the permission allows it for every account type involved.
-// Another user's account (profile, password, lock, delete) may be managed only when every role it has could be assigned
-// to it, and an administrator account only with platform:security:update:administrator; the own account always.
+// Which roles the signed-in user may assign or remove, and whose account it may manage: the rules the platform checks on
+// save (IUserSecurityChangeAuthorizer, IUserAccountManagementAuthorizer).
+// - platform:security:update:role in one role of the signed-in user allows a role: RoleScope limits the roles (by name),
+//   AccountTypeScope the account types of the users. The scopes of different roles are not combined.
+// - A role that has user management permissions (userManagementPermissions) also needs the signed-in user to have them
+//   at least as widely.
+// - Another user's account (profile, password, lock, delete) may be managed only when every role it has could be assigned
+//   to it, and an administrator account only with platform:security:update:administrator; the own account always.
 angular.module('platformWebApp')
-    .factory('platformWebApp.roleAssignmentPolicy', ['$http', '$q', 'platformWebApp.authService', function ($http, $q, authService) {
+    .factory('platformWebApp.roleAssignmentPolicy', ['$http', 'platformWebApp.authService', function ($http, authService) {
         var permissionName = 'platform:security:update:role';
 
-        function scopeValues(grant, type) {
-            return _.map(_.filter(grant.assignedScopes || [], function (x) {
-                return (x.type || '').toLowerCase() === type.toLowerCase();
-            }), function (x) { return (x.scope || '').toLowerCase(); });
+        var userManagementPermissions = [
+            'platform:security:create', 'platform:security:update', 'platform:security:delete',
+            'platform:security:update:role', 'platform:security:update:accounttype', 'platform:security:update:administrator',
+            'platform:security:roles:create', 'platform:security:roles:update', 'platform:security:roles:delete',
+            'platform:security:generateToken', 'platform:security:revokeToken', 'platform:security:loginOnBehalf'
+        ];
+
+        function lower(value) {
+            return (value || '').toLowerCase();
         }
 
-        function createPolicy(isAdministrator, grants, currentUserName, canManageAdministrators) {
+        function scopeValues(permission, type) {
+            return _.map(_.filter(permission.assignedScopes || [], function (x) {
+                return lower(x.type) === lower(type);
+            }), function (x) { return lower(x.scope); });
+        }
+
+        // Whether the permission allows everything the other one allows: every scope type that limits it also limits the
+        // other one, to some of the same values
+        function isAtLeastAsWide(permission, other) {
+            var types = _.uniq(_.map(permission.assignedScopes || [], function (x) { return lower(x.type); }));
+            return _.all(types, function (type) {
+                var values = scopeValues(permission, type);
+                var otherValues = scopeValues(other, type);
+                return otherValues.length > 0 && _.all(otherValues, function (value) { return _.contains(values, value); });
+            });
+        }
+
+        // allowAll: an administrator, or the signed-in user's details could not be read (the platform still checks)
+        function createPolicy(allowAll, permissions, currentUserName, canManageAdministrators) {
+            var updateRolePermissions = _.filter(permissions, function (x) { return x.name === permissionName; });
+
             var policy = {
-                canAssignAny: isAdministrator || grants.length > 0,
+                // Whether the role (by name) may be assigned to or removed from users of these account types
                 isAssignable: function (roleName, accountTypes) {
-                    if (isAdministrator) {
+                    if (allowAll) {
                         return true;
                     }
 
-                    var name = (roleName || '').toLowerCase();
-                    var types = _.map(_.compact(accountTypes), function (x) { return x.toLowerCase(); });
-                    if (!types.length) {
-                        types = ['customer'];
-                    }
+                    var name = lower(roleName);
+                    var types = _.map(_.compact(accountTypes), lower);
 
-                    return _.any(grants, function (grant) {
-                        var roles = scopeValues(grant, 'RoleScope');
-                        var accountTypeScopes = scopeValues(grant, 'AccountTypeScope');
+                    return _.any(updateRolePermissions, function (permission) {
+                        var roles = scopeValues(permission, 'RoleScope');
+                        var accountTypeScopes = scopeValues(permission, 'AccountTypeScope');
                         return (!roles.length || _.contains(roles, name)) &&
-                            (!accountTypeScopes.length || _.all(types, function (t) { return _.contains(accountTypeScopes, t); }));
+                            (!accountTypeScopes.length || _.all(types.length ? types : ['customer'], function (t) { return _.contains(accountTypeScopes, t); }));
                     });
                 },
-                // the same rule as the platform's IUserAccessChangeAuthorizer.GetUserManagementDenialReasons
+                // The user management permissions of the role that the signed-in user does not have at least as widely;
+                // none when the role came without its permissions
+                getPermissionsNotHeld: function (role) {
+                    if (allowAll || !role || !role.permissions) {
+                        return [];
+                    }
+
+                    return _.uniq(_.pluck(_.filter(role.permissions, function (rolePermission) {
+                        return _.contains(userManagementPermissions, rolePermission.name) &&
+                            !_.any(permissions, function (x) { return x.name === rolePermission.name && isAtLeastAsWide(x, rolePermission); });
+                    }), 'name'));
+                },
+                canAssignRole: function (role, accountTypes) {
+                    return policy.isAssignable(role && role.name, accountTypes) && policy.getPermissionsNotHeld(role).length === 0;
+                },
                 canManage: function (account) {
-                    if (isAdministrator || !account) {
+                    if (allowAll || !account) {
                         return true;
                     }
 
-                    if (currentUserName && (account.userName || '').toLowerCase() === currentUserName.toLowerCase()) {
+                    if (currentUserName && lower(account.userName) === lower(currentUserName)) {
                         return true;
                     }
 
@@ -49,8 +87,9 @@ angular.module('platformWebApp')
                         return !!canManageAdministrators;
                     }
 
-                    var roleNames = _.compact(_.map(account.roles || [], function (x) { return x && x.name; }));
-                    return _.all(roleNames, function (name) { return policy.isAssignable(name, [account.userType]); });
+                    return _.all(_.filter(account.roles || [], function (x) { return x && x.name; }), function (role) {
+                        return policy.canAssignRole(role, [account.userType]);
+                    });
                 }
             };
             return policy;
@@ -65,13 +104,10 @@ angular.module('platformWebApp')
                 var canManageAdministrators = authService.checkPermission('platform:security:update:administrator');
 
                 return $http.get('api/platform/security/users/' + encodeURIComponent(current.data.userName)).then(function (user) {
-                    var grants = _.filter(_.flatten(_.map(user.data.roles || [], function (x) { return x.permissions || []; })), function (x) {
-                        return x.name === permissionName;
-                    });
-                    return createPolicy(false, grants, current.data.userName, canManageAdministrators);
+                    var permissions = _.compact(_.flatten(_.map(user.data.roles || [], function (x) { return x.permissions || []; })));
+                    return createPolicy(false, permissions, current.data.userName, canManageAdministrators);
                 });
             }).catch(function () {
-                // Without the details, show everything: the platform still refuses what is not allowed
                 return createPolicy(true, []);
             });
         }

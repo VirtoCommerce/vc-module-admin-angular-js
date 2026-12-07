@@ -25,7 +25,7 @@ angular.module('platformWebApp')
                     // only the roles the signed-in user may assign to this account
                     blade.currentEntities = _.filter(allRoles, function (x) {
                         return _.all(data.roles, function (curr) { return curr.id !== x.id; }) &&
-                            policy.isAssignable(x.name, [data.userType]);
+                            policy.canAssignRole(x, [data.userType]);
                     });
                     blade.isLoading = false;
                 });
