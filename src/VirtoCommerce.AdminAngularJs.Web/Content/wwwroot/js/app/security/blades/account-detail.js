@@ -1,6 +1,6 @@
 angular.module('platformWebApp').controller('platformWebApp.accountDetailController', [
-    '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.metaFormsService', 'platformWebApp.accounts', 'platformWebApp.authService', 'platformWebApp.signInMethodService', 'platformWebApp.roleAssignmentPolicy', 'platformWebApp.accountOptions',
-    function ($scope, bladeNavigationService, metaFormsService, accounts, authService, signInMethodService, roleAssignmentPolicy, accountOptions) {
+    '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.metaFormsService', 'platformWebApp.accounts', 'platformWebApp.authService', 'platformWebApp.signInMethodService', 'platformWebApp.userManagementOptions', 'platformWebApp.accountOptions',
+    function ($scope, bladeNavigationService, metaFormsService, accounts, authService, signInMethodService, userManagementOptions, accountOptions) {
         var blade = $scope.blade;
         blade.updatePermission = 'platform:security:update';
         blade.isLinkSent = false;
@@ -52,8 +52,8 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
                 blade.accountTypeItems = options ? options.accountTypes : [];
                 blade.accountStatusItems = options ? options.accountStatuses : [];
             });
-            roleAssignmentPolicy.load().then(function (policy) {
-                blade.canManage = policy.canManage(blade.currentEntity);
+            userManagementOptions.load(blade.currentEntity.id).then(function (options) {
+                blade.canManage = options.canManage;
                 blade.accountTypeReadOnly = blade.accountTypeReadOnly || !blade.canManage;
                 setToolbarCommands();
             });

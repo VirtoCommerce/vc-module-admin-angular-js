@@ -1,14 +1,19 @@
 angular.module('platformWebApp')
-    .controller('platformWebApp.accountRolesListController', ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService', 'platformWebApp.roleAssignmentPolicy', function ($scope, bladeNavigationService, dialogService, roleAssignmentPolicy) {
+    .controller('platformWebApp.accountRolesListController', ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService', 'platformWebApp.userManagementOptions', function ($scope, bladeNavigationService, dialogService, userManagementOptions) {
         var blade = $scope.blade;
-        blade.updatePermission = roleAssignmentPolicy.permissionName;
+        blade.updatePermission = 'platform:security:update:role';
 
-        // A role may be removed only when the signed-in user may assign it: see roleAssignmentPolicy
-        var policy = null;
-        roleAssignmentPolicy.load().then(function (result) { policy = result; });
+        // A role may be removed only when the signed-in user may assign it
+        var options = null;
+        $scope.$watchGroup(['blade.currentEntity.id', 'blade.currentEntity.userType'], function () {
+            options = null;
+            if (blade.currentEntity) {
+                userManagementOptions.load(blade.currentEntity.id, blade.currentEntity.userType).then(function (result) { options = result; });
+            }
+        });
 
         function isRemovable(role) {
-            return !policy || policy.canAssignRole(role, [blade.currentEntity && blade.currentEntity.userType]);
+            return !options || userManagementOptions.isAssignable(options, role.name);
         }
 
         $scope.isRemovable = isRemovable;

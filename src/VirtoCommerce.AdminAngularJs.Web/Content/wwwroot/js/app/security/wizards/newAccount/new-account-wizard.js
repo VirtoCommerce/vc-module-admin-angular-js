@@ -1,16 +1,13 @@
 angular.module('platformWebApp').controller('platformWebApp.newAccountWizardController',
-    ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.accounts', 'platformWebApp.roles', 'platformWebApp.passwordValidationService', 'platformWebApp.accountOptions', 'platformWebApp.roleAssignmentPolicy',
-        function ($scope, bladeNavigationService, accounts, roles, passwordValidationService, accountOptions, roleAssignmentPolicy) {
+    ['$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.accounts', 'platformWebApp.roles', 'platformWebApp.passwordValidationService', 'platformWebApp.accountOptions', 'platformWebApp.userManagementOptions',
+        function ($scope, bladeNavigationService, accounts, roles, passwordValidationService, accountOptions, userManagementOptions) {
             var blade = $scope.blade;
             blade.headIcon = 'fas fa-key';
 
             var promise = roles.search({ takeCount: 10000 }).$promise;
 
             function initializeBlade(data) {
-                roleAssignmentPolicy.load().then(function (policy) {
-                    blade.rolePolicy = policy;
-                    return promise;
-                }).then(function (promiseData) {
+                promise.then(function (promiseData) {
                     blade.isLoading = false;
                     blade.allRoles = promiseData.results;
                 });
@@ -32,12 +29,15 @@ angular.module('platformWebApp').controller('platformWebApp.newAccountWizardCont
 
             // The roles the signed-in user may assign to a user of the selected account type
             $scope.$watchGroup(['blade.allRoles', 'blade.currentEntity.userType'], function () {
-                if (!blade.allRoles || !blade.rolePolicy) {
+                if (!blade.allRoles) {
                     return;
                 }
 
-                blade.currentEntities = _.filter(blade.allRoles, function (x) {
-                    return blade.rolePolicy.canAssignRole(x, [blade.currentEntity.userType]);
+                var allRoles = blade.allRoles;
+                userManagementOptions.load(null, blade.currentEntity.userType).then(function (options) {
+                    if (allRoles === blade.allRoles) {
+                        blade.currentEntities = _.filter(allRoles, function (x) { return userManagementOptions.isAssignable(options, x.name); });
+                    }
                 });
             });
 

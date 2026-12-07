@@ -1,11 +1,21 @@
 angular.module('platformWebApp')
 .controller('platformWebApp.accountListController', ['$scope', 'platformWebApp.accounts', 'platformWebApp.dialogService', 'platformWebApp.uiGridHelper',
                                                      'platformWebApp.bladeNavigationService', 'platformWebApp.bladeUtils', 'platformWebApp.settings',
-                                                     'platformWebApp.roles', 'platformWebApp.clipboardService', 'platformWebApp.roleAssignmentPolicy', 'platformWebApp.accountOptions',
-function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService, bladeUtils, settings, roles, clipboardService, roleAssignmentPolicy, accountOptions) {
+                                                     'platformWebApp.roles', 'platformWebApp.clipboardService', 'platformWebApp.userManagementOptions', 'platformWebApp.accountOptions',
+function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService, bladeUtils, settings, roles, clipboardService, userManagementOptions, accountOptions) {
     $scope.uiGridConstants = uiGridHelper.uiGridConstants;
     var blade = $scope.blade;
-    roleAssignmentPolicy.load().then(function (policy) { $scope.rolePolicy = policy; });
+    // whether the signed-in user may manage an account, by account id, read when the account is selected
+    var canManage = {};
+    function canManageAll(rows) {
+        return _.all(rows, function (row) {
+            if (!_.has(canManage, row.id)) {
+                canManage[row.id] = undefined;
+                userManagementOptions.load(row.id).then(function (options) { canManage[row.id] = options.canManage; });
+            }
+            return canManage[row.id] === true;
+        });
+    }
 
     // --- Filter state (must be initialized before blade.refresh) ---
 
@@ -203,7 +213,7 @@ function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService,
             canExecuteMethod: function () {
                 var rows = $scope.gridApi ? $scope.gridApi.selection.getSelectedRows() : [];
                 // only accounts the signed-in user may manage: the platform refuses the others
-                return _.any(rows) && (!$scope.rolePolicy || _.all(rows, $scope.rolePolicy.canManage));
+                return _.any(rows) && canManageAll(rows);
             },
             permission: 'platform:security:delete'
         }
