@@ -121,6 +121,10 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
                 // a refusal: show what is stored, the reason stays above the form
                 if (error.status === 403) {
                     blade.refresh(false);
+                    // the list next to it shows the account as it was read before
+                    if (blade.parentBlade && angular.isFunction(blade.parentBlade.refresh)) {
+                        blade.parentBlade.refresh();
+                    }
                 }
             });
         };
