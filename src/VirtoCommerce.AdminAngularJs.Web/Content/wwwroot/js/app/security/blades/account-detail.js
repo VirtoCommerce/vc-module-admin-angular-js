@@ -46,11 +46,12 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
 
             blade.currentEntity = angular.copy(data);
             blade.origEntity = data;
-            // changing the account type of an existing user needs its own permission
-            blade.accountTypeReadOnly = !authService.checkPermission('platform:security:update:accounttype');
+            // changing the account type of an existing user needs its own permission; the account type Administrator is
+            // given or taken only with platform:security:update:administrator
+            var canManageAdministrators = authService.checkPermission('platform:security:update:administrator');
+            blade.accountTypeReadOnly = !authService.checkPermission('platform:security:update:accounttype') ||
+                (!canManageAdministrators && (blade.currentEntity.userType || '').toLowerCase() === 'administrator');
             accountOptions.load().then(function (options) {
-                // the account type Administrator is given or taken only with platform:security:update:administrator
-                var canManageAdministrators = authService.checkPermission('platform:security:update:administrator');
                 blade.accountTypeItems = _.filter(options ? options.accountTypes : [], function (x) {
                     return canManageAdministrators || x.key !== 'Administrator' || x.key === blade.currentEntity.userType;
                 });

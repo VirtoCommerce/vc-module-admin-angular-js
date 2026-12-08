@@ -2,8 +2,8 @@
 // RoleScope - only these roles (by name) may be assigned or removed;
 // AccountTypeScope - only for users of these account types.
 angular.module('platformWebApp')
-    .run(['$q', 'platformWebApp.bladeNavigationService', 'platformWebApp.permissionScopeResolver', 'platformWebApp.roles',
-        function ($q, bladeNavigationService, permissionScopeResolver, roles) {
+    .run(['$q', 'platformWebApp.bladeNavigationService', 'platformWebApp.permissionScopeResolver', 'platformWebApp.roles', 'platformWebApp.accountOptions',
+        function ($q, bladeNavigationService, permissionScopeResolver, roles, accountOptions) {
             var pickerTemplate = '$(Platform)/Scripts/app/security/blades/common/scope-value-pick-from-simple-list.tpl.html';
             var pickerController = 'platformWebApp.security.scopeValuePickFromSimpleListController';
 
@@ -47,17 +47,28 @@ angular.module('platformWebApp')
                 }
             };
 
-            var accountTypes = ['Customer', 'Manager', 'Administrator'];
+            // The account types of the platform (the list can be extended); the built-in ones when they can't be read
+            var builtInAccountTypes = ['Customer', 'Manager', 'Administrator'];
+            function loadAccountTypes() {
+                return accountOptions.load().then(function (options) {
+                    return options && options.accountTypes && options.accountTypes.length
+                        ? _.map(options.accountTypes, function (x) { return { id: x.key, name: x.value || x.key }; })
+                        : _.map(builtInAccountTypes, function (x) { return { id: x, name: x }; });
+                });
+            }
+
             var accountTypeDataService = {
                 search: function (criteria) {
-                    var names = criteria.objectIds || _.filter(accountTypes, function (x) {
-                        return !criteria.searchPhrase || x.toLowerCase().indexOf(criteria.searchPhrase.toLowerCase()) >= 0;
-                    });
-                    if (!criteria.objectIds && criteria.skip) {
-                        names = [];
+                    if (criteria.objectIds) {
+                        return toResource($q.resolve({ results: selectedItems(criteria), totalCount: criteria.objectIds.length }));
                     }
-                    var items = _.map(names, function (x) { return { id: x, name: x }; });
-                    return toResource($q.resolve({ results: items, totalCount: items.length }));
+                    return toResource(loadAccountTypes().then(function (types) {
+                        var phrase = (criteria.searchPhrase || '').toLowerCase();
+                        var items = criteria.skip ? [] : _.filter(types, function (x) {
+                            return !phrase || x.id.toLowerCase().indexOf(phrase) >= 0 || x.name.toLowerCase().indexOf(phrase) >= 0;
+                        });
+                        return { results: items, totalCount: items.length };
+                    }));
                 }
             };
 
