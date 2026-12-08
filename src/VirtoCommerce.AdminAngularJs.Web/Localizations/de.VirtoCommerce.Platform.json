@@ -410,6 +410,7 @@
         "labels": {
           "user-information": "Benutzerinformationen",
           "is-administrator": "Ist Administrator",
+          "not-manageable": "Sie können dieses Konto nicht ändern:",
           "account-type": "Kontotyp",
           "login": "Anmeldung",
           "account-state": "Kontostatus",

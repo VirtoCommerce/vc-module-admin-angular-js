@@ -410,6 +410,7 @@
         "labels": {
           "user-information": "Информация о пользователе",
           "is-administrator": "Администратор",
+          "not-manageable": "Этот аккаунт изменить нельзя:",
           "account-type": "Тип учетной записи",
           "login": "Логин",
           "account-state": "Состояние учетной записи",

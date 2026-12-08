@@ -408,6 +408,7 @@
         "labels": {
           "user-information": "用户信息",
           "is-administrator": "是管理员",
+          "not-manageable": "您无法修改此账户：",
           "account-type": "账户类型",
           "login": "登录名",
           "account-state": "账户状态",

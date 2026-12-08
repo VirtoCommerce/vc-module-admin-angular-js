@@ -408,6 +408,7 @@
         "labels": {
           "user-information": "Información del usuario",
           "is-administrator": "Es administrador",
+          "not-manageable": "No puede cambiar esta cuenta:",
           "account-type": "Tipo de cuenta",
           "login": "Nombre de usuario",
           "account-state": "Estado de la cuenta",

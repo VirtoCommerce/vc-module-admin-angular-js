@@ -410,6 +410,7 @@
         "labels": {
           "user-information": "User information",
           "is-administrator": "Is administrator",
+          "not-manageable": "You cannot change this account:",
           "account-type": "Account type",
           "login": "Login",
           "account-state": "Account state",

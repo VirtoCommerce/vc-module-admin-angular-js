@@ -6,13 +6,27 @@ angular.module('platformWebApp')
             restrict: 'E',
             templateUrl: '$(Platform)/Scripts/app/security/directives/account-option-select.tpl.html',
             replace: true,
+            require: 'ngModel',
             scope: {
                 items: '=',
-                ngModel: '=',
                 label: '=?',
                 placeholder: '=?',
                 disabled: '=?',
                 allowClear: '@?'
+            },
+            link: function (scope, element, attrs, ngModelController) {
+                // ui-select writes to an object property of this scope; the value goes to the model through ngModel
+                scope.context = { value: null };
+
+                scope.$watch('context.value', function (newValue, oldValue) {
+                    if (newValue !== oldValue && newValue !== ngModelController.$viewValue) {
+                        ngModelController.$setViewValue(newValue);
+                    }
+                });
+
+                ngModelController.$render = function () {
+                    scope.context.value = ngModelController.$viewValue;
+                };
             }
         };
     });

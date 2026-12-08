@@ -27,15 +27,18 @@ angular.module('platformWebApp').controller('platformWebApp.newAccountWizardCont
                 });
             }
 
-            // The roles the signed-in user may assign to a user of the selected account type
+            // The roles the signed-in user may assign to a user of the selected account type; only the answer to the latest
+            // request counts, so a quick change of the type does not show the roles of the previous one
+            var rolesRequest = 0;
             $scope.$watchGroup(['blade.allRoles', 'blade.currentEntity.userType'], function () {
                 if (!blade.allRoles) {
                     return;
                 }
 
                 var allRoles = blade.allRoles;
+                var request = ++rolesRequest;
                 userManagementOptions.load(null, blade.currentEntity.userType).then(function (options) {
-                    if (allRoles === blade.allRoles) {
+                    if (request === rolesRequest && allRoles === blade.allRoles) {
                         blade.currentEntities = _.filter(allRoles, function (x) { return userManagementOptions.isAssignable(options, x.name); });
                     }
                 });

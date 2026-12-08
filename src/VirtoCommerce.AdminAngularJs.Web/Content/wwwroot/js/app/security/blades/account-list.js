@@ -11,7 +11,7 @@ function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService,
         return _.all(rows, function (row) {
             if (!_.has(canManage, row.id)) {
                 canManage[row.id] = undefined;
-                userManagementOptions.load(row.id).then(function (options) { canManage[row.id] = options.canManage; });
+                userManagementOptions.load(row.id, null, false).then(function (options) { canManage[row.id] = options.canManage; });
             }
             return canManage[row.id] === true;
         });
@@ -101,6 +101,8 @@ function ($scope, accounts, dialogService, uiGridHelper, bladeNavigationService,
 
     blade.refresh = function () {
         blade.isLoading = true;
+        // roles of the accounts may have changed
+        canManage = {};
 
         var searchCriteria = {
             keyword: filter.keyword,

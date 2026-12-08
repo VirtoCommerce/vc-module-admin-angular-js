@@ -408,6 +408,7 @@
         "labels": {
           "user-information": "ユーザー情報",
           "is-administrator": "管理者権限",
+          "not-manageable": "このアカウントは変更できません:",
           "account-type": "アカウントタイプ",
           "login": "ログイン",
           "account-state": "アカウント状態",

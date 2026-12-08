@@ -4,16 +4,27 @@ angular.module('platformWebApp')
         blade.updatePermission = 'platform:security:update:role';
 
         // A role may be removed only when the signed-in user may assign it
+        // (only the answer to the latest request counts) and the account may be managed
         var options = null;
+        var request = 0;
         $scope.$watchGroup(['blade.currentEntity.id', 'blade.currentEntity.userType'], function () {
             options = null;
             if (blade.currentEntity) {
-                userManagementOptions.load(blade.currentEntity.id, blade.currentEntity.userType).then(function (result) { options = result; });
+                var current = ++request;
+                userManagementOptions.load(blade.currentEntity.id, blade.currentEntity.userType).then(function (result) {
+                    if (current === request) {
+                        options = result;
+                    }
+                });
             }
         });
 
+        function canManageAccount() {
+            return !blade.parentBlade || blade.parentBlade.canManage !== false;
+        }
+
         function isRemovable(role) {
-            return !options || userManagementOptions.isAssignable(options, role.name);
+            return canManageAccount() && (!options || userManagementOptions.isAssignable(options, role.name));
         }
 
         $scope.isRemovable = isRemovable;
@@ -74,9 +85,7 @@ angular.module('platformWebApp')
 
                     bladeNavigationService.showBlade(newBlade, $scope.blade);
                 },
-                canExecuteMethod: function () {
-                    return true;
-                },
+                canExecuteMethod: canManageAccount,
                 permission: blade.updatePermission
             },
             {

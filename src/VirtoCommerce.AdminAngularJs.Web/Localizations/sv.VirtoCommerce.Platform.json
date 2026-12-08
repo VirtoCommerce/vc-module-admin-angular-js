@@ -409,6 +409,7 @@
         "labels": {
           "user-information": "Användarinformation",
           "is-administrator": "Är administratör",
+          "not-manageable": "Du kan inte ändra det här kontot:",
           "account-type": "Kontotyp",
           "login": "Inloggning",
           "account-state": "Kontostatus",

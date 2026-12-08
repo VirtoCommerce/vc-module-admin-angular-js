@@ -5,9 +5,13 @@ angular.module('platformWebApp')
     .factory('platformWebApp.userManagementOptions', ['$http', function ($http) {
         var allowAll = { canManage: true, managementDenialReasons: [], assignableRoleNames: null };
 
-        // userId: none for a new user; accountType: the type the editor gives the user, none to keep the stored one
-        function load(userId, accountType) {
+        // userId: none for a new user; accountType: the type the editor gives the user, none to keep the stored one;
+        // includeRoles: false when only canManage is needed
+        function load(userId, accountType, includeRoles) {
             var params = {};
+            if (includeRoles === false) {
+                params.includeRoles = false;
+            }
             if (userId) {
                 params.userId = userId;
             }

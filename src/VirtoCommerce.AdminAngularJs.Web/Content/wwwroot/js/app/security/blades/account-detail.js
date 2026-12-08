@@ -49,11 +49,16 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
             // changing the account type of an existing user needs its own permission
             blade.accountTypeReadOnly = !authService.checkPermission('platform:security:update:accounttype');
             accountOptions.load().then(function (options) {
-                blade.accountTypeItems = options ? options.accountTypes : [];
+                // the account type Administrator is given or taken only with platform:security:update:administrator
+                var canManageAdministrators = authService.checkPermission('platform:security:update:administrator');
+                blade.accountTypeItems = _.filter(options ? options.accountTypes : [], function (x) {
+                    return canManageAdministrators || x.key !== 'Administrator' || x.key === blade.currentEntity.userType;
+                });
                 blade.accountStatusItems = options ? options.accountStatuses : [];
             });
-            userManagementOptions.load(blade.currentEntity.id).then(function (options) {
+            userManagementOptions.load(blade.currentEntity.id, null, false).then(function (options) {
                 blade.canManage = options.canManage;
+                blade.managementDenialReasons = options.managementDenialReasons || [];
                 blade.accountTypeReadOnly = blade.accountTypeReadOnly || !blade.canManage;
                 setToolbarCommands();
             });
@@ -113,6 +118,10 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
                 }
             }, function (error) {
                 bladeNavigationService.setError(error, blade);
+                // a refusal: show what is stored, the reason stays above the form
+                if (error.status === 403) {
+                    blade.refresh(false);
+                }
             });
         };
 

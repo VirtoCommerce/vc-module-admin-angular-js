@@ -409,6 +409,7 @@
         "labels": {
           "user-information": "Käyttäjätiedot",
           "is-administrator": "On järjestelmänvalvoja",
+          "not-manageable": "Et voi muuttaa tätä tiliä:",
           "account-type": "Tilin tyyppi",
           "login": "Kirjautuminen",
           "account-state": "Tilin tila",
