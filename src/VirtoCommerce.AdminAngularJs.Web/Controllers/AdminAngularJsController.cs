@@ -32,7 +32,7 @@ public class AdminAngularJsController(IOptions<PlatformUIOptions> platformUIOpti
     {
         if (!platformUIOptions.Value.Enable)
         {
-            return Forbid();
+            return NotFound();
         }
 
         var context = await contextProvider.GetContextAsync(HttpContext.RequestAborted);
