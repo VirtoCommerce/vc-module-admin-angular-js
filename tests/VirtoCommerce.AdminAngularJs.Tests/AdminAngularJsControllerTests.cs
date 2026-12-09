@@ -15,13 +15,13 @@ namespace VirtoCommerce.AdminAngularJs.Tests;
 public class AdminAngularJsControllerTests
 {
     [Fact]
-    public async Task Index_PlatformUIDisabled_Forbids()
+    public async Task Index_PlatformUIDisabled_ReturnsNotFound()
     {
         var controller = CreateController(new AdminUIContext(), enable: false);
 
         var result = await controller.Index();
 
-        Assert.IsType<ForbidResult>(result);
+        Assert.IsType<NotFoundResult>(result);
     }
 
     [Fact]
