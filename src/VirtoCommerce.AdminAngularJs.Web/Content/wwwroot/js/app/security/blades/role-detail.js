@@ -1,4 +1,4 @@
-angular.module('platformWebApp').controller('platformWebApp.roleDetailController', ['$q', '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.roles', 'platformWebApp.dialogService', function ($q, $scope, bladeNavigationService, roles, dialogService) {
+angular.module('platformWebApp').controller('platformWebApp.roleDetailController', ['$q', '$scope', '$translate', 'platformWebApp.bladeNavigationService', 'platformWebApp.roles', 'platformWebApp.dialogService', 'platformWebApp.permissionScopeResolver', function ($q, $scope, $translate, bladeNavigationService, roles, dialogService, permissionScopeResolver) {
     var blade = $scope.blade;
     blade.updatePermission = blade.isNew ? 'platform:security:roles:create' : 'platform:security:roles:update';
     var promise = roles.queryPermissions({ take: 10000 }).$promise;
@@ -73,6 +73,30 @@ angular.module('platformWebApp').controller('platformWebApp.roleDetailController
         }, function (error) {
             bladeNavigationService.setError(error, blade);
         });
+    };
+
+    // No scope means everything: say so, and with several scope types name each one, so a type left empty reads "all"
+    $scope.scopesSummary = function (permission) {
+        var assigned = permission.assignedScopes || [];
+        if (!assigned.length) {
+            return $translate.instant('platform.blades.role-detail.labels.scopes-not-limited');
+        }
+        var value = function (x) { return x.label || x.scope || x.type; };
+        var available = permission.availableScopes || [];
+        if (available.length < 2) {
+            return _.map(assigned, value).join(', ');
+        }
+        return _.map(available, function (a) {
+            var mine = _.filter(assigned, function (x) { return (x.type || '').toLowerCase() === (a.type || '').toLowerCase(); });
+            var resolved = permissionScopeResolver.resolve(a.type);
+            var shortKey = resolved && resolved.title ? resolved.title.replace(/\.title$/, '.short') : null;
+            var name = shortKey && $translate.instant(shortKey) !== shortKey ? $translate.instant(shortKey) : a.type.replace(/Scope$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+            if (!mine.length) {
+                return name + ': ' + $translate.instant('platform.blades.role-detail.labels.scope-all');
+            }
+            var values = _.map(_.filter(mine, function (x) { return x.scope; }), value);
+            return values.length ? name + ': ' + values.join(', ') : name;
+        }).join(' · ');
     };
 
     $scope.selectNode = function (node) {

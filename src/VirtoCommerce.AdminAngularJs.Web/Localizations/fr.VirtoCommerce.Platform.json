@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Uniquement ces rôles",
-        "subtitle": "Sélectionner des rôles"
+        "subtitle": "Sélectionner des rôles",
+        "short": "Rôles"
       },
       "account-type-scope": {
         "title": "Uniquement pour les utilisateurs de ces types de compte",
-        "subtitle": "Sélectionner des types de compte"
+        "subtitle": "Sélectionner des types de compte",
+        "short": "Types de compte"
       }
     },
     "dashboard": {
@@ -408,6 +410,7 @@
         "labels": {
           "user-information": "Informations utilisateur",
           "is-administrator": "Est administrateur",
+          "is-administrator-readonly": "Seul un utilisateur disposant de platform:security:update:administrator peut modifier ceci.",
           "not-manageable": "Vous ne pouvez pas modifier ce compte :",
           "account-type": "Type de compte",
           "login": "Identifiant",
@@ -478,6 +481,8 @@
           "assigned-permissions": "Permissions attribuées",
           "permission-name": "Nom",
           "assigned-scopes": "Portées attribuées",
+          "scopes-not-limited": "sans limite (s'applique à tout)",
+          "scope-all": "tous",
           "no-permissions-assigned": "Aucune permission attribuée"
         },
         "placeholders": {
@@ -503,9 +508,11 @@
         "subtitle": "Configurer les portées des permissions",
         "labels": {
           "select-bounded-scopes": "Sélectionner les portées limitées",
+          "no-scope-means-all": "Une portée non cochée ne limite pas l'autorisation : elle s'applique à tout. Cochez une portée et choisissez des valeurs pour la limiter.",
           "selected": "Sélectionné",
           "scope-name": "Nom et paramètres de la portée",
-          "no-scopes": "Aucune portée"
+          "no-scopes": "Aucune portée",
+          "not-limited": "Tous (sans limite)"
         }
       },
       "role-permissions": {

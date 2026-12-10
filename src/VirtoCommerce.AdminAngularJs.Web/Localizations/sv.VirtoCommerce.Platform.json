@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Endast dessa roller",
-        "subtitle": "Välj roller"
+        "subtitle": "Välj roller",
+        "short": "Roller"
       },
       "account-type-scope": {
         "title": "Endast för användare med dessa kontotyper",
-        "subtitle": "Välj kontotyper"
+        "subtitle": "Välj kontotyper",
+        "short": "Kontotyper"
       }
     },
     "dashboard": {
@@ -409,6 +411,7 @@
         "labels": {
           "user-information": "Användarinformation",
           "is-administrator": "Är administratör",
+          "is-administrator-readonly": "Endast en användare med platform:security:update:administrator kan ändra detta.",
           "not-manageable": "Du kan inte ändra det här kontot:",
           "account-type": "Kontotyp",
           "login": "Inloggning",
@@ -479,6 +482,8 @@
           "assigned-permissions": "Tilldelade behörigheter",
           "permission-name": "Namn",
           "assigned-scopes": "Tilldelade omfång",
+          "scopes-not-limited": "ingen begränsning (gäller allt)",
+          "scope-all": "alla",
           "no-permissions-assigned": "Inga behörigheter tilldelade"
         },
         "placeholders": {
@@ -504,9 +509,11 @@
         "subtitle": "Konfigurera behörighetsomfång",
         "labels": {
           "select-bounded-scopes": "Välj begränsade omfång",
+          "no-scope-means-all": "Ett omarkerat omfång begränsar inte behörigheten: den gäller allt. Markera ett omfång och välj värden för att begränsa den.",
           "selected": "Valda",
           "scope-name": "Omfångsnamn och parametrar",
-          "no-scopes": "Inga omfång"
+          "no-scopes": "Inga omfång",
+          "not-limited": "Alla (ingen begränsning)"
         }
       },
       "role-permissions": {

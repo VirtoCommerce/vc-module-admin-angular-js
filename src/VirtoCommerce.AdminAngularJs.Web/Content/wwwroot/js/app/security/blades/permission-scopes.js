@@ -35,7 +35,7 @@ angular.module('platformWebApp').controller('platformWebApp.permissionScopesCont
     };
 
     function getNodeAssignedScopesLabels(node) {
-        return _.map(node.assignedScopes, function (x) { return angular.isDefined(x.label) ? x.label : ''; });
+        return _.map(node.assignedScopes, function (x) { return x.label || x.scope || ''; });
     }
 
     $scope.cancelChanges = function () {

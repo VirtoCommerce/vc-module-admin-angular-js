@@ -34,6 +34,14 @@
                              disabled="blade.accountTypeReadOnly"></va-account-option-select>
 </script>
 
+<script type="text/ng-template" id="accountIsAdministrator.html">
+  <label class="form-label __switch">
+    <input type="checkbox" ng-model="blade.currentEntity.isAdministrator" ng-disabled="!blade.canManageAdministrators">
+    <span class="switch" ng-class="{disabled: !blade.canManageAdministrators || blade.canManage === false}"></span>
+  </label>
+  <div class="form-hint" ng-if="!blade.canManageAdministrators">{{ 'platform.blades.account-detail.labels.is-administrator-readonly' | translate }}</div>
+</script>
+
 <script type="text/ng-template" id="accountInfo.html">
   <ul class="list __info">
     <li class="list-item">

@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Solo estos roles",
-        "subtitle": "Seleccionar roles"
+        "subtitle": "Seleccionar roles",
+        "short": "Roles"
       },
       "account-type-scope": {
         "title": "Solo para usuarios de estos tipos de cuenta",
-        "subtitle": "Seleccionar tipos de cuenta"
+        "subtitle": "Seleccionar tipos de cuenta",
+        "short": "Tipos de cuenta"
       }
     },
     "dashboard": {
@@ -408,6 +410,7 @@
         "labels": {
           "user-information": "Información del usuario",
           "is-administrator": "Es administrador",
+          "is-administrator-readonly": "Solo un usuario con platform:security:update:administrator puede cambiar esto.",
           "not-manageable": "No puede cambiar esta cuenta:",
           "account-type": "Tipo de cuenta",
           "login": "Nombre de usuario",
@@ -478,6 +481,8 @@
           "assigned-permissions": "Permisos asignados",
           "permission-name": "Nombre",
           "assigned-scopes": "Ámbitos asignados",
+          "scopes-not-limited": "sin límite (se aplica a todo)",
+          "scope-all": "todos",
           "no-permissions-assigned": "No hay permisos asignados"
         },
         "placeholders": {
@@ -503,9 +508,11 @@
         "subtitle": "Configurar ámbitos de permisos",
         "labels": {
           "select-bounded-scopes": "Seleccionar ámbitos limitados",
+          "no-scope-means-all": "Un ámbito sin marcar no limita el permiso: se aplica a todo. Marque un ámbito y elija valores para limitarlo.",
           "selected": "Seleccionado",
           "scope-name": "Nombre del ámbito y parámetros",
-          "no-scopes": "No hay ámbitos"
+          "no-scopes": "No hay ámbitos",
+          "not-limited": "Todos (sin límite)"
         }
       },
       "role-permissions": {

@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "これらのロールのみ",
-        "subtitle": "ロールを選択"
+        "subtitle": "ロールを選択",
+        "short": "ロール"
       },
       "account-type-scope": {
         "title": "これらのアカウントの種類のユーザーのみ",
-        "subtitle": "アカウントの種類を選択"
+        "subtitle": "アカウントの種類を選択",
+        "short": "アカウントタイプ"
       }
     },
     "dashboard": {
@@ -408,6 +410,7 @@
         "labels": {
           "user-information": "ユーザー情報",
           "is-administrator": "管理者権限",
+          "is-administrator-readonly": "これを変更できるのは platform:security:update:administrator を持つユーザーだけです。",
           "not-manageable": "このアカウントは変更できません:",
           "account-type": "アカウントタイプ",
           "login": "ログイン",
@@ -478,6 +481,8 @@
           "assigned-permissions": "割り当てられた権限",
           "permission-name": "名前",
           "assigned-scopes": "割り当てられたスコープ",
+          "scopes-not-limited": "制限なし（すべてに適用）",
+          "scope-all": "すべて",
           "no-permissions-assigned": "割り当てられた権限がありません"
         },
         "placeholders": {
@@ -503,9 +508,11 @@
         "subtitle": "権限スコープの設定",
         "labels": {
           "select-bounded-scopes": "バウンドされたスコープを選択",
+          "no-scope-means-all": "チェックしていないスコープは権限を制限しません（すべてに適用されます）。制限するには、スコープをチェックして値を選んでください。",
           "selected": "選択済み",
           "scope-name": "スコープ名とパラメータ",
-          "no-scopes": "スコープがありません"
+          "no-scopes": "スコープがありません",
+          "not-limited": "すべて（制限なし）"
         }
       },
       "role-permissions": {

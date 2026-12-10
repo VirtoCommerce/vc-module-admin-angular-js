@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Only these roles",
-        "subtitle": "Select roles"
+        "subtitle": "Select roles",
+        "short": "Roles"
       },
       "account-type-scope": {
         "title": "Only for users of these account types",
-        "subtitle": "Select account types"
+        "subtitle": "Select account types",
+        "short": "Account types"
       }
     },
     "menu": {
@@ -410,6 +412,7 @@
         "labels": {
           "user-information": "User information",
           "is-administrator": "Is administrator",
+          "is-administrator-readonly": "Only a user with platform:security:update:administrator can change this.",
           "not-manageable": "You cannot change this account:",
           "account-type": "Account type",
           "login": "Login",
@@ -480,6 +483,8 @@
           "assigned-permissions": "Assigned permissions",
           "permission-name": "Name",
           "assigned-scopes": "Assigned scopes",
+          "scopes-not-limited": "not limited (applies to everything)",
+          "scope-all": "all",
           "no-permissions-assigned": "No permissions assigned"
         },
         "placeholders": {
@@ -505,9 +510,11 @@
         "subtitle": "Configure permission scopes",
         "labels": {
           "select-bounded-scopes": "Select bounded scopes",
+          "no-scope-means-all": "An unchecked scope does not limit the permission: it applies to everything. Check a scope and pick values to limit it.",
           "selected": "Selected",
           "scope-name": "Scope name and parameters",
-          "no-scopes": "No scopes"
+          "no-scopes": "No scopes",
+          "not-limited": "All (not limited)"
         }
       },
       "role-permissions": {

@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Tylko te role",
-        "subtitle": "Wybierz role"
+        "subtitle": "Wybierz role",
+        "short": "Role"
       },
       "account-type-scope": {
         "title": "Tylko dla użytkowników tych typów kont",
-        "subtitle": "Wybierz typy kont"
+        "subtitle": "Wybierz typy kont",
+        "short": "Typy kont"
       }
     },
     "dashboard": {
@@ -408,6 +410,7 @@
         "labels": {
           "user-information": "Informacje o użytkowniku",
           "is-administrator": "Jest administratorem",
+          "is-administrator-readonly": "Tylko użytkownik z uprawnieniem platform:security:update:administrator może to zmienić.",
           "not-manageable": "Nie możesz zmienić tego konta:",
           "account-type": "Typ konta",
           "login": "Login",
@@ -478,6 +481,8 @@
           "assigned-permissions": "Przypisane uprawnienia",
           "permission-name": "Nazwa",
           "assigned-scopes": "Przypisane zakresy",
+          "scopes-not-limited": "bez ograniczeń (dotyczy wszystkiego)",
+          "scope-all": "wszystkie",
           "no-permissions-assigned": "Brak przypisanych uprawnień"
         },
         "placeholders": {
@@ -503,9 +508,11 @@
         "subtitle": "Konfiguruj zakresy uprawnień",
         "labels": {
           "select-bounded-scopes": "Wybierz ograniczone zakresy",
+          "no-scope-means-all": "Niezaznaczony zakres nie ogranicza uprawnienia: dotyczy ono wszystkiego. Zaznacz zakres i wybierz wartości, aby je ograniczyć.",
           "selected": "Wybrane",
           "scope-name": "Nazwa zakresu i parametry",
-          "no-scopes": "Brak zakresów"
+          "no-scopes": "Brak zakresów",
+          "not-limited": "Wszystkie (bez ograniczeń)"
         }
       },
       "role-permissions": {
