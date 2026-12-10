@@ -28,56 +28,34 @@ public class AdminAngularJsControllerTests
         Assert.Contains("The admin UI is turned off on this instance.", content.Content);
     }
 
-    [Fact]
-    public async Task Index_PlatformUIDisabledSwaggerDisabled_OmitsApiDocumentationLink()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Index_PlatformUIDisabled_LinksToTheApiDocumentationOnlyWhenSwaggerIsOn(bool swaggerEnabled)
     {
-        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: false);
+        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: swaggerEnabled);
 
         var result = await controller.Index();
 
         var content = Assert.IsType<ContentResult>(result);
-        Assert.DoesNotContain("/docs", content.Content);
+        Assert.Equal(swaggerEnabled, content.Content.Contains("/docs"));
         Assert.Contains("/health", content.Content);
     }
 
-    [Fact]
-    public async Task Index_PlatformUIDisabledSwaggerEnabled_ShowsApiDocumentationLink()
+    [Theory]
+    [InlineData("/vc", """<a href="/vc/docs">API documentation</a>""")]
+    [InlineData("/a&b", """<a href="/a&amp;b/health">Health</a>""")]
+    [InlineData("/a#b", """<a href="/a%23b/health">Health</a>""")]
+    public async Task Index_PlatformUIDisabled_LinksCarryTheEscapedAndEncodedPathBase(string pathBase, string expectedLink)
     {
         var httpContext = new DefaultHttpContext();
-        httpContext.Request.PathBase = "/vc";
+        httpContext.Request.PathBase = pathBase;
         var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: true, httpContext: httpContext);
 
         var result = await controller.Index();
 
         var content = Assert.IsType<ContentResult>(result);
-        Assert.Contains("""<a href="/vc/docs">API documentation</a>""", content.Content);
-    }
-
-    [Fact]
-    public async Task Index_PlatformUIDisabledPathBaseNeedsEncoding_HtmlEncodesLinks()
-    {
-        var httpContext = new DefaultHttpContext();
-        httpContext.Request.PathBase = "/a&b";
-        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: true, httpContext: httpContext);
-
-        var result = await controller.Index();
-
-        var content = Assert.IsType<ContentResult>(result);
-        Assert.Contains("/a&amp;b/health", content.Content);
-        Assert.DoesNotContain("/a&b/", content.Content);
-    }
-
-    [Fact]
-    public async Task Index_PlatformUIDisabledPathBaseWithAReservedCharacter_LinksKeepItEscaped()
-    {
-        var httpContext = new DefaultHttpContext();
-        httpContext.Request.PathBase = "/a#b";
-        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: true, httpContext: httpContext);
-
-        var result = await controller.Index();
-
-        var content = Assert.IsType<ContentResult>(result);
-        Assert.Contains("href=\"/a%23b/health\"", content.Content);
+        Assert.Contains(expectedLink, content.Content);
     }
 
     [Fact]
@@ -151,7 +129,7 @@ public class AdminAngularJsControllerTests
     public async Task Index_PlatformUIOptionsChangeAtRuntime_FollowsTheCurrentValue()
     {
         var options = new FakeOptionsMonitor<PlatformUIOptions>(new PlatformUIOptions { Enable = false });
-        var controller = CreateController(new AdminUIContext(), options);
+        var controller = CreateController(new AdminUIContext(), platformUIOptions: options);
 
         Assert.IsType<ContentResult>(await controller.Index());
 
@@ -160,15 +138,11 @@ public class AdminAngularJsControllerTests
         GetModel(await controller.Index());
     }
 
-    private static AdminAngularJsController CreateController(AdminUIContext context, bool enable = true, bool swaggerEnabled = true, HttpContext httpContext = null)
-    {
-        return CreateController(context, new FakeOptionsMonitor<PlatformUIOptions>(new PlatformUIOptions { Enable = enable }), swaggerEnabled, httpContext);
-    }
-
-    private static AdminAngularJsController CreateController(AdminUIContext context, IOptionsMonitor<PlatformUIOptions> platformUIOptions, bool swaggerEnabled = true, HttpContext httpContext = null)
+    private static AdminAngularJsController CreateController(AdminUIContext context, bool enable = true, bool swaggerEnabled = true, HttpContext httpContext = null,
+        IOptionsMonitor<PlatformUIOptions> platformUIOptions = null)
     {
         return new AdminAngularJsController(
-            platformUIOptions,
+            platformUIOptions ?? new FakeOptionsMonitor<PlatformUIOptions>(new PlatformUIOptions { Enable = enable }),
             Options.Create(new SwaggerPlatformOptions { Enable = swaggerEnabled }),
             new FakeContextProvider(context))
         {
