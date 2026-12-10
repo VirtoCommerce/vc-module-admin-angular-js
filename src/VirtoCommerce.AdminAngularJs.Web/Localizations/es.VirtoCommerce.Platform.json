@@ -508,7 +508,6 @@
         "subtitle": "Configurar ámbitos de permisos",
         "labels": {
           "select-bounded-scopes": "Seleccionar ámbitos limitados",
-          "no-scope-means-all": "Un ámbito sin marcar no limita el permiso: se aplica a todo. Marque un ámbito y elija valores para limitarlo.",
           "selected": "Seleccionado",
           "scope-name": "Nombre del ámbito y parámetros",
           "no-scopes": "No hay ámbitos",

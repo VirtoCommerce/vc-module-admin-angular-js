@@ -509,7 +509,6 @@
         "subtitle": "Konfigurera behörighetsomfång",
         "labels": {
           "select-bounded-scopes": "Välj begränsade omfång",
-          "no-scope-means-all": "Ett omarkerat omfång begränsar inte behörigheten: den gäller allt. Markera ett omfång och välj värden för att begränsa den.",
           "selected": "Valda",
           "scope-name": "Omfångsnamn och parametrar",
           "no-scopes": "Inga omfång",

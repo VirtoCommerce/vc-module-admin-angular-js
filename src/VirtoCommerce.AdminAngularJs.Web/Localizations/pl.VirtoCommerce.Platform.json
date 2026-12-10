@@ -508,7 +508,6 @@
         "subtitle": "Konfiguruj zakresy uprawnień",
         "labels": {
           "select-bounded-scopes": "Wybierz ograniczone zakresy",
-          "no-scope-means-all": "Niezaznaczony zakres nie ogranicza uprawnienia: dotyczy ono wszystkiego. Zaznacz zakres i wybierz wartości, aby je ograniczyć.",
           "selected": "Wybrane",
           "scope-name": "Nazwa zakresu i parametry",
           "no-scopes": "Brak zakresów",

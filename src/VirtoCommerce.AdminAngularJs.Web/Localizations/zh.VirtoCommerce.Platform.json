@@ -508,7 +508,6 @@
         "subtitle": "配置权限范围",
         "labels": {
           "select-bounded-scopes": "选择绑定的范围",
-          "no-scope-means-all": "未勾选的范围不会限制该权限：它适用于全部。勾选范围并选择值即可加以限制。",
           "selected": "已选择",
           "scope-name": "范围名称和参数",
           "no-scopes": "没有范围",

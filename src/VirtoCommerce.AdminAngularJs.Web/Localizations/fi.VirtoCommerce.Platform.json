@@ -509,7 +509,6 @@
         "subtitle": "Määritä lupien laajuudet",
         "labels": {
           "select-bounded-scopes": "Valitse rajatut laajuudet",
-          "no-scope-means-all": "Valitsematon laajuus ei rajoita oikeutta: se koskee kaikkea. Valitse laajuus ja arvot rajoittaaksesi sitä.",
           "selected": "Valitut",
           "scope-name": "Laajuuden nimi ja parametrit",
           "no-scopes": "Ei laajuuksia",

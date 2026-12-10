@@ -508,7 +508,6 @@
         "subtitle": "Configurar escopos de permissão",
         "labels": {
           "select-bounded-scopes": "Selecione escopos limitados",
-          "no-scope-means-all": "Um escopo desmarcado não limita a permissão: ela se aplica a tudo. Marque um escopo e escolha valores para limitá-la.",
           "selected": "Selecionado",
           "scope-name": "Nome e parâmetros do escopo",
           "no-scopes": "Nenhum escopo",

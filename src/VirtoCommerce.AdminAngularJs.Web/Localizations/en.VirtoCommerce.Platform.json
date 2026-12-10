@@ -510,7 +510,6 @@
         "subtitle": "Configure permission scopes",
         "labels": {
           "select-bounded-scopes": "Select bounded scopes",
-          "no-scope-means-all": "An unchecked scope does not limit the permission: it applies to everything. Check a scope and pick values to limit it.",
           "selected": "Selected",
           "scope-name": "Scope name and parameters",
           "no-scopes": "No scopes",

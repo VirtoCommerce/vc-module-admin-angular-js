@@ -508,7 +508,6 @@
         "subtitle": "Configura ambiti di permesso",
         "labels": {
           "select-bounded-scopes": "Seleziona ambiti limitati",
-          "no-scope-means-all": "Un ambito non selezionato non limita l'autorizzazione: si applica a tutto. Seleziona un ambito e scegli dei valori per limitarla.",
           "selected": "Selezionato",
           "scope-name": "Nome e parametri dell'ambito",
           "no-scopes": "Nessun ambito",

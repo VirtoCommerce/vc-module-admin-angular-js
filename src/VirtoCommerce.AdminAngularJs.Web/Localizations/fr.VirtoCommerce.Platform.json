@@ -508,7 +508,6 @@
         "subtitle": "Configurer les portées des permissions",
         "labels": {
           "select-bounded-scopes": "Sélectionner les portées limitées",
-          "no-scope-means-all": "Une portée non cochée ne limite pas l'autorisation : elle s'applique à tout. Cochez une portée et choisissez des valeurs pour la limiter.",
           "selected": "Sélectionné",
           "scope-name": "Nom et paramètres de la portée",
           "no-scopes": "Aucune portée",

@@ -510,7 +510,6 @@
         "subtitle": "Berechtigungsbereiche konfigurieren",
         "labels": {
           "select-bounded-scopes": "Begrenzte Bereiche auswählen",
-          "no-scope-means-all": "Ein nicht ausgewählter Bereich schränkt die Berechtigung nicht ein: Sie gilt für alles. Wählen Sie einen Bereich und Werte, um sie einzuschränken.",
           "selected": "Ausgewählt",
           "scope-name": "Bereichsname und Parameter",
           "no-scopes": "Keine Bereiche",

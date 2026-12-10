@@ -509,7 +509,6 @@
         "subtitle": "Konfigurer tillatelsesomfang",
         "labels": {
           "select-bounded-scopes": "Velg begrensede omfang",
-          "no-scope-means-all": "Et omfang som ikke er avkrysset, begrenser ikke tillatelsen: den gjelder alt. Kryss av et omfang og velg verdier for å begrense den.",
           "selected": "Valgte",
           "scope-name": "Omfangsnavn og parametere",
           "no-scopes": "Ingen omfang",
