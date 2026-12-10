@@ -22,8 +22,7 @@ namespace VirtoCommerce.AdminAngularJs.Web;
 /// <item><see cref="Controllers.AdminAngularJsController"/> serves the page at the site root, when this admin UI owns it, and at <c>/apps/platform/</c>.</item>
 /// <item>The platform UI strings ship in <c>Localizations</c> and are picked up by the platform translation service.</item>
 /// </list>
-/// At these URLs the SPA files and sources answer 404 while <see cref="PlatformUIOptions.Enable"/> is false, except for
-/// <c>/images/...</c>, which other apps use too.
+/// At these URLs the SPA files and sources answer 404 while <see cref="PlatformUIOptions.Enable"/> is false.
 /// </summary>
 public class Module : IModule, IHasHostEnvironment
 {

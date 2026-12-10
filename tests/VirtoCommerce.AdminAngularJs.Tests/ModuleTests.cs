@@ -63,7 +63,7 @@ public sealed class ModuleTests : IDisposable
     }
 
     [Fact]
-    public void WebRoot_AdminUITurnedOffAndOnAgain_HidesTheModuleFilesButImagesWhileOff()
+    public void WebRoot_AdminUITurnedOffAndOnAgain_HidesTheModuleFilesWhileOff()
     {
         WriteFile(Path.Combine(_platformWebRoot, "robots.txt"), "platform");
         WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "dist", "app.js"), "app");
@@ -80,7 +80,7 @@ public sealed class ModuleTests : IDisposable
 
         Assert.False(environment.WebRootFileProvider.GetFileInfo("dist/app.js").Exists);
         Assert.False(environment.WebRootFileProvider.GetDirectoryContents("dist").Exists);
-        Assert.True(environment.WebRootFileProvider.GetFileInfo("images/logo.png").Exists);
+        Assert.False(environment.WebRootFileProvider.GetFileInfo("images/logo.png").Exists);
         Assert.True(environment.WebRootFileProvider.GetFileInfo("robots.txt").Exists);
 
         options.CurrentValue = new PlatformUIOptions { Enable = true };

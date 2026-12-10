@@ -107,25 +107,18 @@ public sealed class AdminAngularJsPageTests : IDisposable
 
     [Theory]
     [InlineData("/dist/app.js")]
+    [InlineData("/images/logo.png")]
     [InlineData("/$(Platform)/Scripts/app/workspace.tpl.html")]
     public async Task Get_AdminFile_IsServedOnlyWhileTheAdminUIIsOn(string url)
     {
         WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "dist", "app.js"), "app");
+        WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "images", "logo.png"), "logo");
         WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "js", "app", "workspace.tpl.html"), "<div>workspace</div>");
         using var hostWithAdminUI = await CreateHostAsync(new AdminUIContext());
         using var hostWithoutAdminUI = await CreateHostAsync(new AdminUIContext(), adminUIEnabled: false);
 
         Assert.Equal(HttpStatusCode.OK, await GetStatusCodeAsync(hostWithAdminUI, url));
         Assert.Equal(HttpStatusCode.NotFound, await GetStatusCodeAsync(hostWithoutAdminUI, url));
-    }
-
-    [Fact]
-    public async Task Get_Image_AdminUITurnedOff_IsServedForOtherApps()
-    {
-        WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "images", "logo.png"), "logo");
-        using var host = await CreateHostAsync(new AdminUIContext(), adminUIEnabled: false);
-
-        Assert.Equal(HttpStatusCode.OK, await GetStatusCodeAsync(host, "/images/logo.png"));
     }
 
     public void Dispose()
