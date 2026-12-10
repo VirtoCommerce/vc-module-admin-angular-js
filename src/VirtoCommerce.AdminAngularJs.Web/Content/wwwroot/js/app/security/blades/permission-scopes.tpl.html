@@ -19,7 +19,7 @@
                             </td>
                             <td class="table-col" ng-click="blade.selectNode(data, true)">
                                 <span class="table-t">{{data.title | translate}}</span>
-                                <span class="table-descr alt-description">{{data.$selected && data.assignedScopesLabels.length > 0 ? data.assignedScopesLabels.join(', ') : ('platform.blades.permission-scopes.labels.not-limited' | translate)}}</span>
+                                <span class="table-descr alt-description" ng-if="data.selectFn">{{data.$selected && data.assignedScopesLabels.length > 0 ? data.assignedScopesLabels.join(', ') : ('platform.blades.permission-scopes.labels.not-limited' | translate)}}</span>
                             </td>
                         </tr>
                     </tbody>

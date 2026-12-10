@@ -75,29 +75,57 @@ angular.module('platformWebApp').controller('platformWebApp.roleDetailController
         });
     };
 
-    // No scope means everything: say so, and with several scope types name each one, so a type left empty reads "all"
+    // No scope means everything: say so, and with several scope types name each one, so a type left empty reads "all".
+    // A scope type without values (a toggle, e.g. "only orders I am responsible for") is named only when it is on, and a
+    // saved scope of a type the permission no longer offers is still listed, so the line never claims "all" over a limit.
+    var summaryCache = {};
     $scope.scopesSummary = function (permission) {
+        var key = permission.name + '|' + angular.toJson(_.map(permission.assignedScopes || [], function (x) { return [x.type, x.scope, x.label]; }));
+        if (!summaryCache.hasOwnProperty(key)) {
+            summaryCache[key] = buildScopesSummary(permission);
+        }
+        return summaryCache[key];
+    };
+
+    function scopeTypeName(type) {
+        var resolved = type ? permissionScopeResolver.resolve(type) : null;
+        var shortKey = resolved && resolved.title ? resolved.title.replace(/\.title$/, '.short') : null;
+        if (shortKey && $translate.instant(shortKey) !== shortKey) {
+            return $translate.instant(shortKey);
+        }
+        return (type || '').replace(/Scope$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+    }
+
+    function buildScopesSummary(permission) {
         var assigned = permission.assignedScopes || [];
         if (!assigned.length) {
             return $translate.instant('platform.blades.role-detail.labels.scopes-not-limited');
         }
-        var value = function (x) { return x.label || x.scope || x.type; };
+        var lower = function (t) { return (t || '').toLowerCase(); };
+        var value = function (x) { return x.label || x.scope; };
         var available = permission.availableScopes || [];
-        if (available.length < 2) {
-            return _.map(assigned, value).join(', ');
-        }
-        return _.map(available, function (a) {
-            var mine = _.filter(assigned, function (x) { return (x.type || '').toLowerCase() === (a.type || '').toLowerCase(); });
-            var resolved = permissionScopeResolver.resolve(a.type);
-            var shortKey = resolved && resolved.title ? resolved.title.replace(/\.title$/, '.short') : null;
-            var name = shortKey && $translate.instant(shortKey) !== shortKey ? $translate.instant(shortKey) : a.type.replace(/Scope$/, '').replace(/([a-z])([A-Z])/g, '$1 $2');
-            if (!mine.length) {
-                return name + ': ' + $translate.instant('platform.blades.role-detail.labels.scope-all');
+        var types = _.uniq(_.map(available, function (a) { return lower(a.type); }));
+        var extraTypes = _.uniq(_.map(_.filter(assigned, function (x) { return !_.contains(types, lower(x.type)); }), function (x) { return x.type; }));
+        var parts = [];
+        _.each(available, function (a) {
+            var mine = _.filter(assigned, function (x) { return lower(x.type) === lower(a.type); });
+            var resolved = a.type ? permissionScopeResolver.resolve(a.type) : null;
+            var isToggle = !(resolved && resolved.selectFn);
+            var values = _.compact(_.map(mine, value));
+            if (isToggle) {
+                if (mine.length) { parts.push(scopeTypeName(a.type)); }
+            } else if (available.length === 1 && !extraTypes.length) {
+                parts.push(values.length ? values.join(', ') : scopeTypeName(a.type));
+            } else {
+                parts.push(scopeTypeName(a.type) + ': ' + (values.length ? values.join(', ') : $translate.instant('platform.blades.role-detail.labels.scope-all')));
             }
-            var values = _.map(_.filter(mine, function (x) { return x.scope; }), value);
-            return values.length ? name + ': ' + values.join(', ') : name;
-        }).join(' · ');
-    };
+        });
+        _.each(extraTypes, function (type) {
+            var values = _.compact(_.map(_.filter(assigned, function (x) { return lower(x.type) === lower(type); }), value));
+            parts.push(values.length ? scopeTypeName(type) + ': ' + values.join(', ') : scopeTypeName(type));
+        });
+        return parts.join(' · ');
+    }
 
     $scope.selectNode = function (node) {
         if (_.any(node.availableScopes)) {
