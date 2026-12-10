@@ -68,7 +68,9 @@ public class AdminAngularJsController(
         return JsonConvert.SerializeObject(value, _jsonSettings).Replace("\"", "'");
     }
 
-    // Mirrors the platform's own landing page, so both answer identically when no admin UI is served
+    // Reached at /apps/platform/ only: while the admin UI is off no admin UI owns "/", so the platform answers it with its
+    // own page. The text follows the platform's landing page; this method can go once the module requires a platform
+    // that answers the root of an admin UI mount itself while the admin UI is off.
     private static string BuildAdminUITurnedOffPage(string pathBase, bool swaggerEnabled)
     {
         var encodedPathBase = WebUtility.HtmlEncode(pathBase);

@@ -13,7 +13,7 @@ It works alone, or next to [Admin Shell](https://github.com/VirtoCommerce/vc-mod
 * **The AngularJS admin as it was:** the same page, scripts, styles, images, templates and translations, at the same URLs (`/dist/app.js`, `/images/...`, `/$(Platform)/Scripts/...`).
 * **Module screens unchanged:** each module's AngularJS bundle (`dist/app.js`, `dist/style.css`) is listed by `GET /api/apps/platform/manifest` and loaded by the admin, as before.
 * **Site root or app path:** served at `/` when it owns the site root, and always at `/apps/platform/`, where Admin Shell embeds it when the shell owns the root.
-* **Turn off without uninstalling:** `VirtoCommerce:PlatformUI:Enable = false` makes the page answer with a short notice that the admin UI is turned off (also at `/apps/platform/`), with a link to the API documentation when Swagger is enabled and one to `/health`; the API is not affected.
+* **Turn off without uninstalling:** `VirtoCommerce:PlatformUI:Enable = false` turns the admin off: `/apps/platform/` answers with a short notice that the admin UI is turned off, with a link to the API documentation when Swagger is enabled and one to `/health`, and `/` shows the platform's own page; the API is not affected.
 * **No database, no settings, no permissions** of its own. Who may sign in is the platform's admin UI access policy (`VirtoCommerce:PlatformUI:Access`).
 
 ## Screenshots
@@ -49,7 +49,7 @@ or the environment variable `VirtoCommerce__PlatformUI__RootApp=admin-shell`. Se
 
 | Option | Effect |
 |---|---|
-| `VirtoCommerce:PlatformUI:Enable` | `false` turns the AngularJS admin off (the page answers 200 with a short notice that the admin UI is turned off, also at `/apps/platform/`) |
+| `VirtoCommerce:PlatformUI:Enable` | `false` turns the AngularJS admin off (`/apps/platform/` answers 200 with a short notice that the admin UI is turned off, `/` shows the platform's own page) |
 | `VirtoCommerce:PlatformUI:EnvironmentBanner` | The environment banner at the top of the page |
 | `VirtoCommerce:PlatformUI:Access` | Who may enter the admin after signing in |
 | `VirtoCommerce:DemoCredentials`, `VirtoCommerce:DemoResetTime` | Demo sign-in hint and reset countdown |
