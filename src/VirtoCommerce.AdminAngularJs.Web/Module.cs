@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
+using VirtoCommerce.Platform.Core;
 using VirtoCommerce.Platform.Core.Modularity;
 
 namespace VirtoCommerce.AdminAngularJs.Web;
@@ -20,6 +22,8 @@ namespace VirtoCommerce.AdminAngularJs.Web;
 /// <item><see cref="Controllers.AdminAngularJsController"/> serves the page at the site root, when this admin UI owns it, and at <c>/apps/platform/</c>.</item>
 /// <item>The platform UI strings ship in <c>Localizations</c> and are picked up by the platform translation service.</item>
 /// </list>
+/// At these URLs the SPA files and sources answer 404 while <see cref="PlatformUIOptions.Enable"/> is false, except for
+/// <c>/images/...</c>, which other apps use too.
 /// </summary>
 public class Module : IModule, IHasHostEnvironment
 {
@@ -31,6 +35,8 @@ public class Module : IModule, IHasHostEnvironment
     public const string WebRootFolder = "Content/wwwroot";
     public const string ScriptsFolder = "js";
     public const string ScriptsRequestPath = "/$(Platform)/Scripts";
+
+    private IOptionsMonitor<PlatformUIOptions> _platformUIOptions;
 
     public ManifestModuleInfo ModuleInfo { get; set; }
     public IHostEnvironment HostEnvironment { get; set; }
@@ -47,6 +53,8 @@ public class Module : IModule, IHasHostEnvironment
 
     public void PostInitialize(IApplicationBuilder appBuilder)
     {
+        _platformUIOptions = appBuilder.ApplicationServices.GetRequiredService<IOptionsMonitor<PlatformUIOptions>>();
+
         var isDevelopment = HostEnvironment?.IsDevelopment() == true;
 
         appBuilder.UseStaticFiles(new StaticFileOptions
@@ -79,6 +87,9 @@ public class Module : IModule, IHasHostEnvironment
         }
 
         // Polling instead of a FileSystemWatcher keeps no directory handle open, so the module can be updated or uninstalled at runtime
-        return new PhysicalFileProvider(path) { UsePollingFileWatcher = true, UseActivePolling = false };
+        var fileProvider = new PhysicalFileProvider(path) { UsePollingFileWatcher = true, UseActivePolling = false };
+
+        // The web root is extended in Initialize, before there are services to take the options from; requests come after PostInitialize
+        return new AdminUIFileProvider(fileProvider, () => _platformUIOptions?.CurrentValue.Enable ?? true);
     }
 }
