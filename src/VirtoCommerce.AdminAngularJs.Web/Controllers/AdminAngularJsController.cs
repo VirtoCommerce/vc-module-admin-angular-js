@@ -37,7 +37,7 @@ public class AdminAngularJsController(
     {
         if (!platformUIOptions.CurrentValue.Enable)
         {
-            return Content(BuildAdminUITurnedOffPage(Request.PathBase.Value, swaggerOptions.Value.Enable), "text/html; charset=utf-8");
+            return Content(BuildAdminUITurnedOffPage(Request.PathBase.ToUriComponent(), swaggerOptions.Value.Enable), "text/html; charset=utf-8");
         }
 
         var context = await contextProvider.GetContextAsync(HttpContext.RequestAborted);

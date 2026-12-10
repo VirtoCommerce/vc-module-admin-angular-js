@@ -57,14 +57,27 @@ public class AdminAngularJsControllerTests
     public async Task Index_PlatformUIDisabledPathBaseNeedsEncoding_HtmlEncodesLinks()
     {
         var httpContext = new DefaultHttpContext();
-        httpContext.Request.PathBase = "/a\"b";
+        httpContext.Request.PathBase = "/a&b";
         var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: true, httpContext: httpContext);
 
         var result = await controller.Index();
 
         var content = Assert.IsType<ContentResult>(result);
-        Assert.Contains("&quot;", content.Content);
-        Assert.DoesNotContain("/a\"b/", content.Content);
+        Assert.Contains("/a&amp;b/health", content.Content);
+        Assert.DoesNotContain("/a&b/", content.Content);
+    }
+
+    [Fact]
+    public async Task Index_PlatformUIDisabledPathBaseWithAReservedCharacter_LinksKeepItEscaped()
+    {
+        var httpContext = new DefaultHttpContext();
+        httpContext.Request.PathBase = "/a#b";
+        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: true, httpContext: httpContext);
+
+        var result = await controller.Index();
+
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.Contains("href=\"/a%23b/health\"", content.Content);
     }
 
     [Fact]
