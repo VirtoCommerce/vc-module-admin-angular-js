@@ -1,3 +1,4 @@
+using System.Net;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Html;
@@ -7,6 +8,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Serialization;
 using VirtoCommerce.AdminAngularJs.Web.Models;
 using VirtoCommerce.Platform.Core;
+using VirtoCommerce.Platform.Core.Swagger;
 
 namespace VirtoCommerce.AdminAngularJs.Web.Controllers;
 
@@ -17,7 +19,10 @@ namespace VirtoCommerce.AdminAngularJs.Web.Controllers;
 /// GET and HEAD, as "/" is what load balancers probe.
 /// </summary>
 [ApiExplorerSettings(IgnoreApi = true)]
-public class AdminAngularJsController(IOptions<PlatformUIOptions> platformUIOptions, IAdminUIContextProvider contextProvider) : Controller
+public class AdminAngularJsController(
+    IOptionsMonitor<PlatformUIOptions> platformUIOptions,
+    IOptions<SwaggerPlatformOptions> swaggerOptions,
+    IAdminUIContextProvider contextProvider) : Controller
 {
     private static readonly JsonSerializerSettings _jsonSettings = new()
     {
@@ -30,9 +35,9 @@ public class AdminAngularJsController(IOptions<PlatformUIOptions> platformUIOpti
     [AllowAnonymous]
     public async Task<ActionResult> Index()
     {
-        if (!platformUIOptions.Value.Enable)
+        if (!platformUIOptions.CurrentValue.Enable)
         {
-            return NotFound();
+            return Content(BuildAdminUITurnedOffPage(Request.PathBase.Value, swaggerOptions.Value.Enable), "text/html; charset=utf-8");
         }
 
         var context = await contextProvider.GetContextAsync(HttpContext.RequestAborted);
@@ -61,5 +66,36 @@ public class AdminAngularJsController(IOptions<PlatformUIOptions> platformUIOpti
     private static string ToJavaScript(object value)
     {
         return JsonConvert.SerializeObject(value, _jsonSettings).Replace("\"", "'");
+    }
+
+    // Mirrors the platform's own landing page, so both answer identically when no admin UI is served
+    private static string BuildAdminUITurnedOffPage(string pathBase, bool swaggerEnabled)
+    {
+        var encodedPathBase = WebUtility.HtmlEncode(pathBase);
+        var apiDocumentationItem = swaggerEnabled
+            ? $"""<li><a href="{encodedPathBase}/docs">API documentation</a></li>"""
+            : string.Empty;
+
+        return $$"""
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="utf-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <title>Virto Commerce Platform</title>
+                <style>
+                    body { font-family: system-ui, sans-serif; margin: 2rem; color: #262626; }
+                </style>
+            </head>
+            <body>
+                <h1>Virto Commerce Platform</h1>
+                <p>The platform is running. The admin UI is turned off on this instance.</p>
+                <ul>
+                    {{apiDocumentationItem}}
+                    <li><a href="{{encodedPathBase}}/health">Health</a></li>
+                </ul>
+            </body>
+            </html>
+            """;
     }
 }

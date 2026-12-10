@@ -7,6 +7,7 @@ using Microsoft.Extensions.Options;
 using VirtoCommerce.AdminAngularJs.Web.Controllers;
 using VirtoCommerce.AdminAngularJs.Web.Models;
 using VirtoCommerce.Platform.Core;
+using VirtoCommerce.Platform.Core.Swagger;
 using Xunit;
 
 namespace VirtoCommerce.AdminAngularJs.Tests;
@@ -15,13 +16,55 @@ namespace VirtoCommerce.AdminAngularJs.Tests;
 public class AdminAngularJsControllerTests
 {
     [Fact]
-    public async Task Index_PlatformUIDisabled_ReturnsNotFound()
+    public async Task Index_PlatformUIDisabled_ReturnsAdminUITurnedOffPage()
     {
         var controller = CreateController(new AdminUIContext(), enable: false);
 
         var result = await controller.Index();
 
-        Assert.IsType<NotFoundResult>(result);
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.True(content.StatusCode is null or StatusCodes.Status200OK);
+        Assert.StartsWith("text/html", content.ContentType);
+        Assert.Contains("The admin UI is turned off on this instance.", content.Content);
+    }
+
+    [Fact]
+    public async Task Index_PlatformUIDisabledSwaggerDisabled_OmitsApiDocumentationLink()
+    {
+        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: false);
+
+        var result = await controller.Index();
+
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.DoesNotContain("/docs", content.Content);
+        Assert.Contains("/health", content.Content);
+    }
+
+    [Fact]
+    public async Task Index_PlatformUIDisabledSwaggerEnabled_ShowsApiDocumentationLink()
+    {
+        var httpContext = new DefaultHttpContext();
+        httpContext.Request.PathBase = "/vc";
+        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: true, httpContext: httpContext);
+
+        var result = await controller.Index();
+
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.Contains("""<a href="/vc/docs">API documentation</a>""", content.Content);
+    }
+
+    [Fact]
+    public async Task Index_PlatformUIDisabledPathBaseNeedsEncoding_HtmlEncodesLinks()
+    {
+        var httpContext = new DefaultHttpContext();
+        httpContext.Request.PathBase = "/a\"b";
+        var controller = CreateController(new AdminUIContext(), enable: false, swaggerEnabled: true, httpContext: httpContext);
+
+        var result = await controller.Index();
+
+        var content = Assert.IsType<ContentResult>(result);
+        Assert.Contains("&quot;", content.Content);
+        Assert.DoesNotContain("/a\"b/", content.Content);
     }
 
     [Fact]
@@ -91,9 +134,30 @@ public class AdminAngularJsControllerTests
         Assert.Equal(expected, model.BaseHref);
     }
 
-    private static AdminAngularJsController CreateController(AdminUIContext context, bool enable = true, HttpContext httpContext = null)
+    [Fact]
+    public async Task Index_PlatformUIOptionsChangeAtRuntime_FollowsTheCurrentValue()
     {
-        return new AdminAngularJsController(Options.Create(new PlatformUIOptions { Enable = enable }), new FakeContextProvider(context))
+        var options = new FakeOptionsMonitor<PlatformUIOptions>(new PlatformUIOptions { Enable = false });
+        var controller = CreateController(new AdminUIContext(), options);
+
+        Assert.IsType<ContentResult>(await controller.Index());
+
+        options.CurrentValue = new PlatformUIOptions { Enable = true };
+
+        GetModel(await controller.Index());
+    }
+
+    private static AdminAngularJsController CreateController(AdminUIContext context, bool enable = true, bool swaggerEnabled = true, HttpContext httpContext = null)
+    {
+        return CreateController(context, new FakeOptionsMonitor<PlatformUIOptions>(new PlatformUIOptions { Enable = enable }), swaggerEnabled, httpContext);
+    }
+
+    private static AdminAngularJsController CreateController(AdminUIContext context, IOptionsMonitor<PlatformUIOptions> platformUIOptions, bool swaggerEnabled = true, HttpContext httpContext = null)
+    {
+        return new AdminAngularJsController(
+            platformUIOptions,
+            Options.Create(new SwaggerPlatformOptions { Enable = swaggerEnabled }),
+            new FakeContextProvider(context))
         {
             ControllerContext = new ControllerContext { HttpContext = httpContext ?? new DefaultHttpContext() },
         };
@@ -103,6 +167,15 @@ public class AdminAngularJsControllerTests
     {
         var view = Assert.IsType<ViewResult>(result);
         return Assert.IsType<AdminAngularJsIndexModel>(view.Model);
+    }
+
+    private sealed class FakeOptionsMonitor<T>(T currentValue) : IOptionsMonitor<T>
+    {
+        public T CurrentValue { get; set; } = currentValue;
+
+        public T Get(string name) => CurrentValue;
+
+        public IDisposable OnChange(Action<T, string> listener) => null;
     }
 
     private sealed class FakeContextProvider(AdminUIContext context) : IAdminUIContextProvider
