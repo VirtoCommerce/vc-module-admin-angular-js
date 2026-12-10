@@ -75,7 +75,7 @@ angular.module('platformWebApp').controller('platformWebApp.roleDetailController
         });
     };
 
-    // Role and account type scopes (this module's own): an empty scope means everything, so say so, and with both types
+    // The platform's role and account type scopes: an empty scope means everything, so say so, and with both types
     // name each one, so a type left empty reads "all". Any other scope keeps the plain count it always had.
     var OWN_SCOPE_NAMES = {
         rolescope: 'platform.permission-scopes.role-scope.short',
@@ -98,7 +98,8 @@ angular.module('platformWebApp').controller('platformWebApp.roleDetailController
             return _.compact(_.map(_.filter(assigned, function (x) { return x.type.toLowerCase() === type.toLowerCase(); }), function (x) { return x.label || x.scope; }));
         };
         if (available.length === 1) {
-            return valuesOf(available[0].type).join(', ');
+            var values = valuesOf(available[0].type);
+            return values.length ? values.join(', ') : _.compact(_.map(assigned, function (x) { return x.label || x.scope; })).join(', ') || assigned.length;
         }
         return _.map(available, function (a) {
             var values = valuesOf(a.type);
