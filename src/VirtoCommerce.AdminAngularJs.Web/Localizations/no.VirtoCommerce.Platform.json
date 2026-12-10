@@ -412,6 +412,7 @@
           "user-information": "Brukerinformasjon",
           "is-administrator": "Er administrator",
           "is-administrator-readonly": "Bare en bruker med platform:security:update:administrator kan endre dette.",
+          "hide-description": "Skjul beskrivelse",
           "not-manageable": "Du kan ikke endre denne kontoen:",
           "account-type": "Kontotype",
           "login": "Innlogging",

@@ -412,6 +412,7 @@
           "user-information": "Användarinformation",
           "is-administrator": "Är administratör",
           "is-administrator-readonly": "Endast en användare med platform:security:update:administrator kan ändra detta.",
+          "hide-description": "Dölj beskrivning",
           "not-manageable": "Du kan inte ändra det här kontot:",
           "account-type": "Kontotyp",
           "login": "Inloggning",

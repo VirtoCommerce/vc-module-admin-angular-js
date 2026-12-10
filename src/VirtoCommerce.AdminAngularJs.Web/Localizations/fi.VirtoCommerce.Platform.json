@@ -412,6 +412,7 @@
           "user-information": "Käyttäjätiedot",
           "is-administrator": "On järjestelmänvalvoja",
           "is-administrator-readonly": "Vain käyttäjä, jolla on platform:security:update:administrator, voi muuttaa tätä.",
+          "hide-description": "Piilota kuvaus",
           "not-manageable": "Et voi muuttaa tätä tiliä:",
           "account-type": "Tilin tyyppi",
           "login": "Kirjautuminen",

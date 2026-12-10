@@ -413,6 +413,7 @@
           "user-information": "Информация о пользователе",
           "is-administrator": "Администратор",
           "is-administrator-readonly": "Изменить это может только пользователь с разрешением platform:security:update:administrator.",
+          "hide-description": "Скрыть описание",
           "not-manageable": "Этот аккаунт изменить нельзя:",
           "account-type": "Тип учетной записи",
           "login": "Логин",

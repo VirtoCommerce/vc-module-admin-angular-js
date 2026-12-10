@@ -39,9 +39,12 @@
     <input type="checkbox" ng-model="blade.currentEntity.isAdministrator" ng-disabled="!blade.canManageAdministrators">
     <span class="switch" ng-class="{disabled: !blade.canManageAdministrators || blade.canManage === false}"></span>
   </label>
-  <i class="form-ico fa fa-question-circle __lightblue" ng-if="!blade.canManageAdministrators"
-     tooltip="{{ 'platform.blades.account-detail.labels.is-administrator-readonly' | translate }}"
-     tooltip-placement="right" tooltip-append-to-body="true"></i>
+  <i class="form-ico fa fa-question-circle __link __lightblue" ng-if="!blade.canManageAdministrators"
+     ng-click="blade.isAdministratorDescrVisible = !blade.isAdministratorDescrVisible"></i>
+  <div ng-if="!blade.canManageAdministrators && blade.isAdministratorDescrVisible">
+    <div class="list __info list-descr">{{ 'platform.blades.account-detail.labels.is-administrator-readonly' | translate }}</div>
+    <a href="" ng-click="blade.isAdministratorDescrVisible = null;">{{ 'platform.blades.account-detail.labels.hide-description' | translate }}</a>
+  </div>
 </script>
 
 <script type="text/ng-template" id="accountInfo.html">

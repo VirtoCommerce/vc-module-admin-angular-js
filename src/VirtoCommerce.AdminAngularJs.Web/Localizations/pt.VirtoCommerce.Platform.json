@@ -411,6 +411,7 @@
           "user-information": "Informações do usuário",
           "is-administrator": "É administrador",
           "is-administrator-readonly": "Apenas um usuário com platform:security:update:administrator pode alterar isto.",
+          "hide-description": "Ocultar descrição",
           "not-manageable": "Você não pode alterar esta conta:",
           "account-type": "Tipo de conta",
           "login": "Login",

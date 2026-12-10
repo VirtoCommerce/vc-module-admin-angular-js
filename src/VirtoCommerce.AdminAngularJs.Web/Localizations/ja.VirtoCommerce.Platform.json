@@ -411,6 +411,7 @@
           "user-information": "ユーザー情報",
           "is-administrator": "管理者権限",
           "is-administrator-readonly": "これを変更できるのは platform:security:update:administrator を持つユーザーだけです。",
+          "hide-description": "説明を隠す",
           "not-manageable": "このアカウントは変更できません:",
           "account-type": "アカウントタイプ",
           "login": "ログイン",

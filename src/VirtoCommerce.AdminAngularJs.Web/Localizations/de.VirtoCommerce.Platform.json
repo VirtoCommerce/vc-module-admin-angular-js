@@ -413,6 +413,7 @@
           "user-information": "Benutzerinformationen",
           "is-administrator": "Ist Administrator",
           "is-administrator-readonly": "Nur ein Benutzer mit platform:security:update:administrator kann dies ändern.",
+          "hide-description": "Beschreibung ausblenden",
           "not-manageable": "Sie können dieses Konto nicht ändern:",
           "account-type": "Kontotyp",
           "login": "Anmeldung",

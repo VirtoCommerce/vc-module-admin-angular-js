@@ -411,6 +411,7 @@
           "user-information": "用户信息",
           "is-administrator": "是管理员",
           "is-administrator-readonly": "只有拥有 platform:security:update:administrator 权限的用户才能更改此项。",
+          "hide-description": "隐藏描述",
           "not-manageable": "您无法修改此账户：",
           "account-type": "账户类型",
           "login": "登录名",
