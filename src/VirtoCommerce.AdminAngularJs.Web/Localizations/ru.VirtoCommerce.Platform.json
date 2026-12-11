@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Только эти роли",
-        "subtitle": "Выберите роли"
+        "subtitle": "Выберите роли",
+        "short": "Роли"
       },
       "account-type-scope": {
         "title": "Только для пользователей этих типов аккаунта",
-        "subtitle": "Выберите типы аккаунта"
+        "subtitle": "Выберите типы аккаунта",
+        "short": "Типы аккаунта"
       }
     },
     "dashboard": {
@@ -410,6 +412,8 @@
         "labels": {
           "user-information": "Информация о пользователе",
           "is-administrator": "Администратор",
+          "is-administrator-readonly": "Изменить это может только пользователь с разрешением platform:security:update:administrator.",
+          "hide-description": "Скрыть описание",
           "not-manageable": "Этот аккаунт изменить нельзя:",
           "account-type": "Тип учетной записи",
           "login": "Логин",
@@ -480,6 +484,8 @@
           "assigned-permissions": "Назначенные разрешения",
           "permission-name": "Имя",
           "assigned-scopes": "Назначенные области",
+          "scopes-not-limited": "без ограничений (действует на всё)",
+          "scope-all": "все",
           "no-permissions-assigned": "Нет назначенных разрешений"
         },
         "placeholders": {
@@ -507,7 +513,8 @@
           "select-bounded-scopes": "Выберите права доступа",
           "selected": "Выбрано",
           "scope-name": "Название диапазона прав и параметры",
-          "no-scopes": "Диапазон прав не выбран"
+          "no-scopes": "Диапазон прав не выбран",
+          "not-limited": "Все (без ограничений)"
         }
       },
       "role-permissions": {

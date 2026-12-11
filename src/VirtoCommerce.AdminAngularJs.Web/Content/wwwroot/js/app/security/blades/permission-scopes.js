@@ -35,7 +35,12 @@ angular.module('platformWebApp').controller('platformWebApp.permissionScopesCont
     };
 
     function getNodeAssignedScopesLabels(node) {
-        return _.map(node.assignedScopes, function (x) { return angular.isDefined(x.label) ? x.label : ''; });
+        // Role and account type scopes fall back to the scope value (scopes saved through the API have no label);
+        // other scope types keep their label as before
+        var isOwn = node.type === 'RoleScope' || node.type === 'AccountTypeScope';
+        return _.map(node.assignedScopes, function (x) {
+            return isOwn ? (x.label || x.scope || '') : (angular.isDefined(x.label) ? x.label : '');
+        });
     }
 
     $scope.cancelChanges = function () {

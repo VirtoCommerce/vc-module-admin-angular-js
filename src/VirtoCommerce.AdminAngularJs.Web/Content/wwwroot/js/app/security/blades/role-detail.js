@@ -1,4 +1,4 @@
-angular.module('platformWebApp').controller('platformWebApp.roleDetailController', ['$q', '$scope', 'platformWebApp.bladeNavigationService', 'platformWebApp.roles', 'platformWebApp.dialogService', function ($q, $scope, bladeNavigationService, roles, dialogService) {
+angular.module('platformWebApp').controller('platformWebApp.roleDetailController', ['$q', '$scope', '$translate', 'platformWebApp.bladeNavigationService', 'platformWebApp.roles', 'platformWebApp.dialogService', function ($q, $scope, $translate, bladeNavigationService, roles, dialogService) {
     var blade = $scope.blade;
     blade.updatePermission = blade.isNew ? 'platform:security:roles:create' : 'platform:security:roles:update';
     var promise = roles.queryPermissions({ take: 10000 }).$promise;
@@ -73,6 +73,39 @@ angular.module('platformWebApp').controller('platformWebApp.roleDetailController
         }, function (error) {
             bladeNavigationService.setError(error, blade);
         });
+    };
+
+    // The platform's role and account type scopes: an empty scope means everything, so say so, and with both types
+    // name each one, so a type left empty reads "all". Any other scope keeps the plain count it always had.
+    var OWN_SCOPE_NAMES = {
+        rolescope: 'platform.permission-scopes.role-scope.short',
+        accounttypescope: 'platform.permission-scopes.account-type-scope.short'
+    };
+    function isOwnScopeType(type) { return OWN_SCOPE_NAMES.hasOwnProperty((type || '').toLowerCase()); }
+
+    $scope.scopesSummary = function (permission) {
+        var assigned = permission.assignedScopes || [];
+        var available = permission.availableScopes || [];
+        var isOwn = available.length && _.every(available, function (a) { return isOwnScopeType(a.type); }) &&
+            _.every(assigned, function (x) { return isOwnScopeType(x.type); });
+        if (!isOwn) {
+            return assigned.length;
+        }
+        if (!assigned.length) {
+            return $translate.instant('platform.blades.role-detail.labels.scopes-not-limited');
+        }
+        var valuesOf = function (type) {
+            return _.compact(_.map(_.filter(assigned, function (x) { return x.type.toLowerCase() === type.toLowerCase(); }), function (x) { return x.label || x.scope; }));
+        };
+        if (available.length === 1) {
+            var values = valuesOf(available[0].type);
+            return values.length ? values.join(', ') : _.compact(_.map(assigned, function (x) { return x.label || x.scope; })).join(', ') || assigned.length;
+        }
+        return _.map(available, function (a) {
+            var values = valuesOf(a.type);
+            return $translate.instant(OWN_SCOPE_NAMES[a.type.toLowerCase()]) + ': ' +
+                (values.length ? values.join(', ') : $translate.instant('platform.blades.role-detail.labels.scope-all'));
+        }).join(' · ');
     };
 
     $scope.selectNode = function (node) {

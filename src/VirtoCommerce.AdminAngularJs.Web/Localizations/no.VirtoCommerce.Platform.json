@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Bare disse rollene",
-        "subtitle": "Velg roller"
+        "subtitle": "Velg roller",
+        "short": "Roller"
       },
       "account-type-scope": {
         "title": "Bare for brukere med disse kontotypene",
-        "subtitle": "Velg kontotyper"
+        "subtitle": "Velg kontotyper",
+        "short": "Kontotyper"
       }
     },
     "dashboard": {
@@ -409,6 +411,8 @@
         "labels": {
           "user-information": "Brukerinformasjon",
           "is-administrator": "Er administrator",
+          "is-administrator-readonly": "Bare en bruker med platform:security:update:administrator kan endre dette.",
+          "hide-description": "Skjul beskrivelse",
           "not-manageable": "Du kan ikke endre denne kontoen:",
           "account-type": "Kontotype",
           "login": "Innlogging",
@@ -479,6 +483,8 @@
           "assigned-permissions": "Tildelte tillatelser",
           "permission-name": "Navn",
           "assigned-scopes": "Tildelte omfang",
+          "scopes-not-limited": "ingen begrensning (gjelder alt)",
+          "scope-all": "alle",
           "no-permissions-assigned": "Ingen tillatelser tildelt"
         },
         "placeholders": {
@@ -506,7 +512,8 @@
           "select-bounded-scopes": "Velg begrensede omfang",
           "selected": "Valgte",
           "scope-name": "Omfangsnavn og parametere",
-          "no-scopes": "Ingen omfang"
+          "no-scopes": "Ingen omfang",
+          "not-limited": "Alle (ingen begrensning)"
         }
       },
       "role-permissions": {
