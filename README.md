@@ -13,7 +13,7 @@ It works alone, or next to [Admin Shell](https://github.com/VirtoCommerce/vc-mod
 * **The AngularJS admin as it was:** the same page, scripts, styles, images, templates and translations, at the same URLs (`/dist/app.js`, `/images/...`, `/$(Platform)/Scripts/...`).
 * **Module screens unchanged:** each module's AngularJS bundle (`dist/app.js`, `dist/style.css`) is listed by `GET /api/apps/platform/manifest` and loaded by the admin, as before.
 * **Site root or app path:** served at `/` when it owns the site root, and always at `/apps/platform/`, where Admin Shell embeds it when the shell owns the root.
-* **Turn off without uninstalling:** `VirtoCommerce:PlatformUI:Enable = false` keeps the page closed; the API is not affected.
+* **Turn off without uninstalling:** `VirtoCommerce:PlatformUI:Enable = false` turns the admin off: `/apps/platform/` answers with a short notice that the admin UI is turned off, with a link to the API documentation when Swagger is enabled and one to `/health`, `/` shows the platform's own page, and the admin's files (`/dist/app.js`, `/css/...`, `/images/...`, `/$(Platform)/Scripts/...`) answer 404; the API is not affected, except `GET /api/platform/common/ui/context`, which answers 404.
 * **No database, no settings, no permissions** of its own. Who may sign in is the platform's admin UI access policy (`VirtoCommerce:PlatformUI:Access`).
 
 ## Screenshots
@@ -49,7 +49,7 @@ or the environment variable `VirtoCommerce__PlatformUI__RootApp=admin-shell`. Se
 
 | Option | Effect |
 |---|---|
-| `VirtoCommerce:PlatformUI:Enable` | `false` turns the AngularJS admin off (the page is refused, also at `/apps/platform/`) |
+| `VirtoCommerce:PlatformUI:Enable` | `false` turns the AngularJS admin off (`/apps/platform/` answers 200 with a short notice that the admin UI is turned off, `/` shows the platform's own page, the admin's files answer 404) |
 | `VirtoCommerce:PlatformUI:EnvironmentBanner` | The environment banner at the top of the page |
 | `VirtoCommerce:PlatformUI:Access` | Who may enter the admin after signing in |
 | `VirtoCommerce:DemoCredentials`, `VirtoCommerce:DemoResetTime` | Demo sign-in hint and reset countdown |
@@ -86,6 +86,7 @@ Under `/apps/platform/` the platform answers like at the site root (`/apps/platf
 | Class | Responsibility |
 |---------|----------------|
 | `Module` | Adds `Content/wwwroot` to the platform web root (platform files win on the same path); serves `/$(Platform)/Scripts` (no-cache in Development) |
+| `AdminUIFileProvider` | Hides the files `Module` serves while the admin UI is turned off |
 | `AdminAngularJsController` | Renders the admin page at `/` from the platform's UI context: version, license, demo values, environment banner, base href |
 
 ### Layout

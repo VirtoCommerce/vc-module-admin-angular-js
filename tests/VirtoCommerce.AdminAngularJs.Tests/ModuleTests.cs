@@ -1,9 +1,12 @@
 using System;
 using System.IO;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 using VirtoCommerce.AdminAngularJs.Web;
+using VirtoCommerce.Platform.Core;
 using VirtoCommerce.Platform.Core.Modularity;
 using Xunit;
 
@@ -59,6 +62,33 @@ public sealed class ModuleTests : IDisposable
         Assert.False(environment.WebRootFileProvider.GetFileInfo("dist/app.js").Exists);
     }
 
+    [Fact]
+    public void WebRoot_AdminUITurnedOffAndOnAgain_HidesTheModuleFilesWhileOff()
+    {
+        WriteFile(Path.Combine(_platformWebRoot, "robots.txt"), "platform");
+        WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "dist", "app.js"), "app");
+        WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "images", "logo.png"), "logo");
+        var environment = new FakeWebHostEnvironment { WebRootFileProvider = new PhysicalFileProvider(_platformWebRoot) };
+        var options = new FakeOptionsMonitor();
+        var module = CreateModule(environment);
+        module.Initialize(new ServiceCollection());
+        module.PostInitialize(new ApplicationBuilder(new ServiceCollection().AddSingleton<IOptionsMonitor<PlatformUIOptions>>(options).BuildServiceProvider()));
+
+        Assert.True(environment.WebRootFileProvider.GetFileInfo("dist/app.js").Exists);
+
+        options.CurrentValue = new PlatformUIOptions { Enable = false };
+
+        Assert.False(environment.WebRootFileProvider.GetFileInfo("dist/app.js").Exists);
+        Assert.False(environment.WebRootFileProvider.GetDirectoryContents("dist").Exists);
+        Assert.False(environment.WebRootFileProvider.GetFileInfo("images/logo.png").Exists);
+        Assert.True(environment.WebRootFileProvider.GetFileInfo("robots.txt").Exists);
+
+        options.CurrentValue = new PlatformUIOptions { Enable = true };
+
+        Assert.True(environment.WebRootFileProvider.GetFileInfo("dist/app.js").Exists);
+        Assert.True(environment.WebRootFileProvider.GetDirectoryContents("dist").Exists);
+    }
+
     public void Dispose()
     {
         Directory.Delete(_root, recursive: true);
@@ -77,6 +107,15 @@ public sealed class ModuleTests : IDisposable
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         File.WriteAllText(path, content);
+    }
+
+    private sealed class FakeOptionsMonitor : IOptionsMonitor<PlatformUIOptions>
+    {
+        public PlatformUIOptions CurrentValue { get; set; } = new();
+
+        public PlatformUIOptions Get(string name) => CurrentValue;
+
+        public IDisposable OnChange(Action<PlatformUIOptions, string> listener) => null;
     }
 
     private sealed class FakeWebHostEnvironment : IWebHostEnvironment
