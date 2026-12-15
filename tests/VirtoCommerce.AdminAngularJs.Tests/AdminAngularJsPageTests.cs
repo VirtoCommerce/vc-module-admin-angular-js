@@ -105,6 +105,22 @@ public sealed class AdminAngularJsPageTests : IDisposable
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    [Theory]
+    [InlineData("/dist/app.js")]
+    [InlineData("/images/logo.png")]
+    [InlineData("/$(Platform)/Scripts/app/workspace.tpl.html")]
+    public async Task Get_AdminFile_IsServedOnlyWhileTheAdminUIIsOn(string url)
+    {
+        WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "dist", "app.js"), "app");
+        WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "images", "logo.png"), "logo");
+        WriteFile(Path.Combine(_moduleRoot, "Content", "wwwroot", "js", "app", "workspace.tpl.html"), "<div>workspace</div>");
+        using var hostWithAdminUI = await CreateHostAsync(new AdminUIContext());
+        using var hostWithoutAdminUI = await CreateHostAsync(new AdminUIContext(), adminUIEnabled: false);
+
+        Assert.Equal(HttpStatusCode.OK, await GetStatusCodeAsync(hostWithAdminUI, url));
+        Assert.Equal(HttpStatusCode.NotFound, await GetStatusCodeAsync(hostWithoutAdminUI, url));
+    }
+
     public void Dispose()
     {
         if (Directory.Exists(_moduleRoot))
@@ -113,16 +129,22 @@ public sealed class AdminAngularJsPageTests : IDisposable
         }
     }
 
-    private Task<IHost> CreateHostAsync(AdminUIContext context, string mountPath = null, string environment = null)
+    private Task<IHost> CreateHostAsync(AdminUIContext context, string mountPath = null, string environment = null, bool adminUIEnabled = true)
     {
         Directory.CreateDirectory(_moduleRoot);
+
+        var module = new Module { ModuleInfo = new ManifestModuleInfo { FullPhysicalPath = _moduleRoot } };
 
         return new HostBuilder()
             .UseEnvironment(environment ?? Environments.Production)
             .ConfigureWebHost(webBuilder => webBuilder
                 .UseTestServer()
-                .ConfigureServices(services =>
+                .ConfigureServices((builderContext, services) =>
                 {
+                    module.HostEnvironment = builderContext.HostingEnvironment;
+                    module.Initialize(services);
+
+                    services.Configure<PlatformUIOptions>(x => x.Enable = adminUIEnabled);
                     services.AddSingleton<IAdminUIContextProvider>(new FakeContextProvider(context));
                     services.AddControllersWithViews()
                         .ConfigureApplicationPartManager(manager => manager.ApplicationParts.Clear())
@@ -130,12 +152,6 @@ public sealed class AdminAngularJsPageTests : IDisposable
                 })
                 .Configure(app =>
                 {
-                    var module = new Module
-                    {
-                        ModuleInfo = new ManifestModuleInfo { FullPhysicalPath = _moduleRoot },
-                        HostEnvironment = app.ApplicationServices.GetRequiredService<IWebHostEnvironment>(),
-                    };
-
                     // What the platform does for a request under /apps/platform/
                     if (mountPath != null)
                     {
@@ -146,6 +162,7 @@ public sealed class AdminAngularJsPageTests : IDisposable
                         });
                     }
 
+                    app.UseStaticFiles();
                     module.PostInitialize(app);
                     app.UseRouting();
                     app.UseEndpoints(endpoints => endpoints.MapControllers());
@@ -159,6 +176,14 @@ public sealed class AdminAngularJsPageTests : IDisposable
         using var response = await client.GetAsync(url, TestContext.Current.CancellationToken);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         return await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+    }
+
+    private static async Task<HttpStatusCode> GetStatusCodeAsync(IHost host, string url)
+    {
+        using var client = host.GetTestClient();
+        using var response = await client.GetAsync(url, TestContext.Current.CancellationToken);
+
+        return response.StatusCode;
     }
 
     private static void WriteFile(string path, string content)
