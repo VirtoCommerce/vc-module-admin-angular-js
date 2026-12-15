@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Vain nämä roolit",
-        "subtitle": "Valitse roolit"
+        "subtitle": "Valitse roolit",
+        "short": "Roolit"
       },
       "account-type-scope": {
         "title": "Vain näiden tilityyppien käyttäjille",
-        "subtitle": "Valitse tilityypit"
+        "subtitle": "Valitse tilityypit",
+        "short": "Tilityypit"
       }
     },
     "dashboard": {
@@ -409,6 +411,8 @@
         "labels": {
           "user-information": "Käyttäjätiedot",
           "is-administrator": "On järjestelmänvalvoja",
+          "is-administrator-readonly": "Vain käyttäjä, jolla on platform:security:update:administrator, voi muuttaa tätä.",
+          "hide-description": "Piilota kuvaus",
           "not-manageable": "Et voi muuttaa tätä tiliä:",
           "account-type": "Tilin tyyppi",
           "login": "Kirjautuminen",
@@ -479,6 +483,8 @@
           "assigned-permissions": "Määritetyt luvat",
           "permission-name": "Nimi",
           "assigned-scopes": "Määritetyt laajuudet",
+          "scopes-not-limited": "ei rajoitusta (koskee kaikkea)",
+          "scope-all": "kaikki",
           "no-permissions-assigned": "Ei määriteltyjä lupia"
         },
         "placeholders": {
@@ -506,7 +512,8 @@
           "select-bounded-scopes": "Valitse rajatut laajuudet",
           "selected": "Valitut",
           "scope-name": "Laajuuden nimi ja parametrit",
-          "no-scopes": "Ei laajuuksia"
+          "no-scopes": "Ei laajuuksia",
+          "not-limited": "Kaikki (ei rajoitusta)"
         }
       },
       "role-permissions": {

@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Somente estas funções",
-        "subtitle": "Selecionar funções"
+        "subtitle": "Selecionar funções",
+        "short": "Funções"
       },
       "account-type-scope": {
         "title": "Somente para usuários destes tipos de conta",
-        "subtitle": "Selecionar tipos de conta"
+        "subtitle": "Selecionar tipos de conta",
+        "short": "Tipos de conta"
       }
     },
     "dashboard": {
@@ -408,6 +410,8 @@
         "labels": {
           "user-information": "Informações do usuário",
           "is-administrator": "É administrador",
+          "is-administrator-readonly": "Apenas um usuário com platform:security:update:administrator pode alterar isto.",
+          "hide-description": "Ocultar descrição",
           "not-manageable": "Você não pode alterar esta conta:",
           "account-type": "Tipo de conta",
           "login": "Login",
@@ -478,6 +482,8 @@
           "assigned-permissions": "Permissões atribuídas",
           "permission-name": "Nome",
           "assigned-scopes": "Escopos atribuídos",
+          "scopes-not-limited": "sem limite (aplica-se a tudo)",
+          "scope-all": "todos",
           "no-permissions-assigned": "Nenhuma permissão atribuída"
         },
         "placeholders": {
@@ -505,7 +511,8 @@
           "select-bounded-scopes": "Selecione escopos limitados",
           "selected": "Selecionado",
           "scope-name": "Nome e parâmetros do escopo",
-          "no-scopes": "Nenhum escopo"
+          "no-scopes": "Nenhum escopo",
+          "not-limited": "Todos (sem limite)"
         }
       },
       "role-permissions": {

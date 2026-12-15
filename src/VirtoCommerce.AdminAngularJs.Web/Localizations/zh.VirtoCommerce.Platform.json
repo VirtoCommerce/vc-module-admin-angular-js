@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "仅限这些角色",
-        "subtitle": "选择角色"
+        "subtitle": "选择角色",
+        "short": "角色"
       },
       "account-type-scope": {
         "title": "仅限这些账户类型的用户",
-        "subtitle": "选择账户类型"
+        "subtitle": "选择账户类型",
+        "short": "账户类型"
       }
     },
     "dashboard": {
@@ -408,6 +410,8 @@
         "labels": {
           "user-information": "用户信息",
           "is-administrator": "是管理员",
+          "is-administrator-readonly": "只有拥有 platform:security:update:administrator 权限的用户才能更改此项。",
+          "hide-description": "隐藏描述",
           "not-manageable": "您无法修改此账户：",
           "account-type": "账户类型",
           "login": "登录名",
@@ -478,6 +482,8 @@
           "assigned-permissions": "已分配权限",
           "permission-name": "名称",
           "assigned-scopes": "已分配范围",
+          "scopes-not-limited": "不限制（适用于全部）",
+          "scope-all": "全部",
           "no-permissions-assigned": "未分配权限"
         },
         "placeholders": {
@@ -505,7 +511,8 @@
           "select-bounded-scopes": "选择绑定的范围",
           "selected": "已选择",
           "scope-name": "范围名称和参数",
-          "no-scopes": "没有范围"
+          "no-scopes": "没有范围",
+          "not-limited": "全部（不限制）"
         }
       },
       "role-permissions": {

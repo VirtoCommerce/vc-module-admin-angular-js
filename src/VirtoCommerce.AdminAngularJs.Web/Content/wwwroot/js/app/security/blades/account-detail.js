@@ -49,6 +49,7 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
             // changing the account type of an existing user needs its own permission; the account type Administrator is
             // given or taken only with platform:security:update:administrator
             var canManageAdministrators = authService.checkPermission('platform:security:update:administrator');
+            blade.canManageAdministrators = canManageAdministrators;
             blade.accountTypeReadOnly = !authService.checkPermission('platform:security:update:accounttype') ||
                 (!canManageAdministrators && (blade.currentEntity.userType || '').toLowerCase() === 'administrator');
             accountOptions.load().then(function (options) {

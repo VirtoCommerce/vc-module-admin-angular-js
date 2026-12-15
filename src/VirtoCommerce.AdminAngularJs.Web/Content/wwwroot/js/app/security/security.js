@@ -305,12 +305,10 @@ angular.module('platformWebApp')
                     {
                         name: "isAdministrator",
                         title: "platform.blades.account-detail.labels.is-administrator",
-                        valueType: "Boolean",
-                        priority: 0,
-                        // only administrators and users with platform:security:update:administrator may grant or revoke it
-                        isVisibleFn: function () {
-                            return authService.checkPermission('platform:security:update:administrator');
-                        }
+                        // only administrators and users with platform:security:update:administrator may grant or revoke it;
+                        // the others see it read-only, so they know whether the account is an administrator
+                        templateUrl: "accountIsAdministrator.html",
+                        priority: 0
                     },
                     {
                         name: "userName",
@@ -373,7 +371,8 @@ angular.module('platformWebApp')
             }, 'accountDetail');
             widgetService.registerWidget({
                 controller: 'platformWebApp.changeLog.operationsWidgetController',
-                template: '$(Platform)/Scripts/app/changeLog/widgets/operations-widget.tpl.html'
+                template: '$(Platform)/Scripts/app/changeLog/widgets/operations-widget.tpl.html',
+                permission: 'platform:changelog:read'
             }, 'accountDetail');
             widgetService.registerWidget({
                 controller: 'platformWebApp.accountApiWidgetController',

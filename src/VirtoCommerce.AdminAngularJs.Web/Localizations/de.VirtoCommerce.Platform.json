@@ -3,11 +3,13 @@
     "permission-scopes": {
       "role-scope": {
         "title": "Nur diese Rollen",
-        "subtitle": "Rollen auswählen"
+        "subtitle": "Rollen auswählen",
+        "short": "Rollen"
       },
       "account-type-scope": {
         "title": "Nur für Benutzer dieser Kontotypen",
-        "subtitle": "Kontotypen auswählen"
+        "subtitle": "Kontotypen auswählen",
+        "short": "Kontotypen"
       }
     },
     "dashboard": {
@@ -410,6 +412,8 @@
         "labels": {
           "user-information": "Benutzerinformationen",
           "is-administrator": "Ist Administrator",
+          "is-administrator-readonly": "Nur ein Benutzer mit platform:security:update:administrator kann dies ändern.",
+          "hide-description": "Beschreibung ausblenden",
           "not-manageable": "Sie können dieses Konto nicht ändern:",
           "account-type": "Kontotyp",
           "login": "Anmeldung",
@@ -480,6 +484,8 @@
           "assigned-permissions": "Zugewiesene Berechtigungen",
           "permission-name": "Name",
           "assigned-scopes": "Zugewiesene Bereiche",
+          "scopes-not-limited": "nicht eingeschränkt (gilt für alles)",
+          "scope-all": "alle",
           "no-permissions-assigned": "Keine Berechtigungen zugewiesen"
         },
         "placeholders": {
@@ -507,7 +513,8 @@
           "select-bounded-scopes": "Begrenzte Bereiche auswählen",
           "selected": "Ausgewählt",
           "scope-name": "Bereichsname und Parameter",
-          "no-scopes": "Keine Bereiche"
+          "no-scopes": "Keine Bereiche",
+          "not-limited": "Alle (nicht eingeschränkt)"
         }
       },
       "role-permissions": {
