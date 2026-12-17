@@ -287,8 +287,8 @@ angular.module('platformWebApp')
     }])
 
     .run(['$transitions', 'platformWebApp.mainMenuService', 'platformWebApp.metaFormsService', 'platformWebApp.widgetService', '$state', 'platformWebApp.authService',
-        '$window', 'platformWebApp.signInMethodService', 'platformWebApp.dialogService', 'platformWebApp.externalSignInStorage',
-        function ($transitions, mainMenuService, metaFormsService, widgetService, $state, authService, $window, signInMethodService, dialogService, externalSignInStorage) {
+        '$window', 'platformWebApp.signInMethodService', 'platformWebApp.dialogService', 'platformWebApp.externalSignInStorage', 'platformWebApp.urlHelper',
+        function ($transitions, mainMenuService, metaFormsService, widgetService, $state, authService, $window, signInMethodService, dialogService, externalSignInStorage, urlHelper) {
             //Register module in main menu
             var menuItem = {
                 path: 'configuration/security',
@@ -396,7 +396,10 @@ angular.module('platformWebApp')
                                 keyTemplateUrl: '$(Platform)/Scripts/app/userProfile/templates/external-sign-in-key.html',
                                 signIn: function () {
                                     externalSignInStorage.set({ providerType: signInMethod.name });
-                                    $window.location.href = 'externalsignin?authenticationType=' + signInMethod.name;
+                                    // Keep an OAuth authorization request (e.g. an MCP client's) going after the external sign-in
+                                    const returnUrl = urlHelper.getSafeAuthorizationReturnUrl();
+                                    $window.location.href = 'externalsignin?authenticationType=' + signInMethod.name
+                                        + (returnUrl ? '&returnUrl=' + encodeURIComponent(returnUrl) : '');
                                 }
                             });
 
