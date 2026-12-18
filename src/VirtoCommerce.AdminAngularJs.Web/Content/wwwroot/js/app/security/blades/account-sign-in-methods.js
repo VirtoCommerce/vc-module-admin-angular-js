@@ -13,7 +13,7 @@ angular.module('platformWebApp')
 
                 accounts.getSignInMethods({ id: blade.userId }, function (data) {
                     blade.data = data;
-                    blade.originalEntities = _.map(data.methods, function (x) { return { name: x.name, isActive: x.isActive }; });
+                    blade.originalEntities = _.map(data.methods, function (x) { return { name: x.name, isActive: x.isCustom ? x.isActive : null }; });
                     blade.currentEntities = _.map(data.methods, function (x) {
                         return angular.extend({}, x, { keys: x.keys || [] });
                     });
@@ -23,8 +23,22 @@ angular.module('platformWebApp')
                 });
             };
 
+            // A setting of the account is sent as true or false; null returns the method to the account type defaults
             function getStates() {
-                return _.map(blade.currentEntities, function (x) { return { name: x.name, isActive: x.isActive }; });
+                return _.map(blade.currentEntities, function (x) { return { name: x.name, isActive: x.isCustom ? x.isActive : null }; });
+            }
+
+            $scope.setCustom = function (method) {
+                method.isCustom = true;
+            };
+
+            $scope.resetToDefault = function (method) {
+                method.isCustom = false;
+                method.isActive = !!method.isActiveByDefault;
+            };
+
+            function hasCustom() {
+                return _.some(blade.currentEntities, function (x) { return x.isCustom; });
             }
 
             function isDirty() {
@@ -38,8 +52,8 @@ angular.module('platformWebApp')
             // Password must be active and saved as active before a password can be sent or set
             function isPasswordReady() {
                 var password = findMethod('Password');
-                var original = password && _.findWhere(blade.originalEntities, { name: password.name });
-                return blade.data && password && password.isActive && original && original.isActive && !isDirty();
+                var saved = password && _.findWhere(blade.data.methods, { name: password.name });
+                return blade.data && password && password.isActive && saved && saved.isActive && !isDirty();
             }
 
             // A link goes to the user's own email (platform:security:update:signInKeys)
@@ -53,8 +67,8 @@ angular.module('platformWebApp')
             }
 
             $scope.isDisabledNow = function (method) {
-                var original = _.findWhere(blade.originalEntities, { name: method.name });
-                return original && original.isActive && !method.isActive;
+                var saved = blade.data && _.findWhere(blade.data.methods, { name: method.name });
+                return saved && saved.isActive && !method.isActive;
             };
 
             $scope.getKeyState = function (method) {
@@ -179,10 +193,19 @@ angular.module('platformWebApp')
                     name: 'platform.commands.reset', icon: 'fa fa-undo',
                     executeMethod: function () {
                         _.each(blade.currentEntities, function (x) {
-                            x.isActive = _.findWhere(blade.originalEntities, { name: x.name }).isActive;
+                            var saved = _.findWhere(blade.data.methods, { name: x.name });
+                            x.isActive = saved.isActive;
+                            x.isCustom = saved.isCustom;
                         });
                     },
                     canExecuteMethod: isDirty
+                },
+                {
+                    name: 'platform.blades.account-sign-in-methods.commands.reset-to-defaults', icon: 'fas fa-history',
+                    executeMethod: function () {
+                        _.each(blade.currentEntities, $scope.resetToDefault);
+                    },
+                    canExecuteMethod: function () { return blade.data && blade.data.canUpdateMethods && hasCustom(); }
                 },
                 {
                     name: 'platform.commands.refresh', icon: 'fa fa-refresh',

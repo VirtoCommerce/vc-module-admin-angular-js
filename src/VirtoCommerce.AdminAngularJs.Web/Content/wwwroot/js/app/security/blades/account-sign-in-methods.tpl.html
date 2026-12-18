@@ -19,13 +19,21 @@
             <tr class="table-item" ng-repeat="method in blade.currentEntities track by method.name">
               <td class="table-col">
                 <label class="form-label __switch">
-                  <input type="checkbox" ng-model="method.isActive" ng-disabled="!blade.data.canUpdateMethods">
+                  <input type="checkbox" ng-model="method.isActive" ng-change="setCustom(method)" ng-disabled="!blade.data.canUpdateMethods">
                   <span class="switch"></span>
                 </label>
               </td>
               <td class="table-col">
                 <img ng-if="method.logoUrl" ng-src="{{method.logoUrl}}" alt="" style="height:16px;vertical-align:middle;margin-right:6px">
                 <span class="table-t">{{method.displayName || method.name}}</span>
+                <div class="list-descr">
+                  <span ng-if="!method.isCustom" title="{{ 'platform.blades.account-sign-in-methods.labels.default-hint' | translate:{ type: blade.data.accountType } }}">{{ 'platform.blades.account-sign-in-methods.labels.default' | translate }}</span>
+                  <span ng-if="method.isCustom" title="{{ 'platform.blades.account-sign-in-methods.labels.custom-hint' | translate }}">
+                    {{ 'platform.blades.account-sign-in-methods.labels.custom' | translate }} &middot;
+                    {{ 'platform.blades.account-sign-in-methods.labels.default-is' | translate:{ type: blade.data.accountType, state: ((method.isActiveByDefault ? 'platform.blades.account-sign-in-methods.labels.on' : 'platform.blades.account-sign-in-methods.labels.off') | translate) } }}
+                    <a href="" class="__link" ng-if="blade.data.canUpdateMethods" ng-click="resetToDefault(method)" style="margin-left:6px">{{ 'platform.blades.account-sign-in-methods.commands.reset-to-default' | translate }}</a>
+                  </span>
+                </div>
                 <div class="list-descr" ng-if="isDisabledNow(method) && method.kind === 'Password' && method.keys.length">
                   {{ 'platform.blades.account-sign-in-methods.labels.password-will-be-removed' | translate }}
                 </div>

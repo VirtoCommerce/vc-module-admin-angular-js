@@ -1000,13 +1000,22 @@
           "keys-only": "You can't turn methods on or off. The actions below are the ones your permissions allow for this account.",
           "one-time-code": "One-time code by email",
           "no-keys": "No keys",
-          "keys-added": "Keys added"
+          "keys-added": "Keys added",
+          "default": "Default",
+          "custom": "Custom",
+          "default-hint": "Follows the sign-in methods set for the {{type}} account type",
+          "custom-hint": "Set for this account; changing the account type defaults does not affect it",
+          "default-is": "account type {{type}}: {{state}}",
+          "on": "on",
+          "off": "off"
         },
         "commands": {
           "send-link": "Send set-password link",
           "temporary-password": "Set temporary password",
           "unlink": "Unlink",
-          "revoke": "Revoke"
+          "revoke": "Revoke",
+          "reset-to-default": "Reset to default",
+          "reset-to-defaults": "Reset to defaults"
         }
       }
     },
