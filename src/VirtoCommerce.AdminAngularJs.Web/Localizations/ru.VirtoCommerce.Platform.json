@@ -1014,7 +1014,6 @@
           "temporary-password": "Задать временный пароль",
           "unlink": "Отвязать",
           "revoke": "Отозвать",
-          "reset-to-default": "Сбросить по умолчанию",
           "reset-to-defaults": "Сбросить по умолчанию"
         }
       }

@@ -1014,7 +1014,6 @@
           "temporary-password": "Set temporary password",
           "unlink": "Unlink",
           "revoke": "Revoke",
-          "reset-to-default": "Reset to default",
           "reset-to-defaults": "Reset to defaults"
         }
       }

@@ -31,7 +31,6 @@
                   <span ng-if="method.isCustom" title="{{ 'platform.blades.account-sign-in-methods.labels.custom-hint' | translate }}">
                     {{ 'platform.blades.account-sign-in-methods.labels.custom' | translate }} &middot;
                     {{ 'platform.blades.account-sign-in-methods.labels.default-is' | translate:{ type: blade.data.accountType, state: ((method.isActiveByDefault ? 'platform.blades.account-sign-in-methods.labels.on' : 'platform.blades.account-sign-in-methods.labels.off') | translate) } }}
-                    <a href="" class="__link" ng-if="blade.data.canUpdateMethods" ng-click="resetToDefault(method)" style="margin-left:6px">{{ 'platform.blades.account-sign-in-methods.commands.reset-to-default' | translate }}</a>
                   </span>
                 </div>
                 <div class="list-descr" ng-if="isDisabledNow(method) && method.kind === 'Password' && method.keys.length">

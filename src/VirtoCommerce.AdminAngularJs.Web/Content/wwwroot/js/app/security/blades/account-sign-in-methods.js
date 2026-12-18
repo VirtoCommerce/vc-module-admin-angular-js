@@ -28,14 +28,15 @@ angular.module('platformWebApp')
                 return _.map(blade.currentEntities, function (x) { return { name: x.name, isActive: x.isCustom ? x.isActive : null }; });
             }
 
+            // Switching a method to its account type default makes it follow the default again
             $scope.setCustom = function (method) {
-                method.isCustom = true;
+                method.isCustom = method.isActive !== !!method.isActiveByDefault;
             };
 
-            $scope.resetToDefault = function (method) {
+            function resetToDefault(method) {
                 method.isCustom = false;
                 method.isActive = !!method.isActiveByDefault;
-            };
+            }
 
             function hasCustom() {
                 return _.some(blade.currentEntities, function (x) { return x.isCustom; });
@@ -203,7 +204,7 @@ angular.module('platformWebApp')
                 {
                     name: 'platform.blades.account-sign-in-methods.commands.reset-to-defaults', icon: 'fas fa-history',
                     executeMethod: function () {
-                        _.each(blade.currentEntities, $scope.resetToDefault);
+                        _.each(blade.currentEntities, resetToDefault);
                     },
                     canExecuteMethod: function () { return blade.data && blade.data.canUpdateMethods && hasCustom(); }
                 },
