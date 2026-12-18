@@ -26,7 +26,7 @@
               <td class="table-col">
                 <img ng-if="method.logoUrl" ng-src="{{method.logoUrl}}" alt="" style="height:16px;vertical-align:middle;margin-right:6px">
                 <span class="table-t">{{method.displayName || method.name}}</span>
-                <div class="list-descr">
+                <div class="list-descr" style="font-size:12px;line-height:1.4;color:#999">
                   <span ng-if="!method.isCustom" title="{{ 'platform.blades.account-sign-in-methods.labels.default-hint' | translate:{ type: blade.data.accountType } }}">{{ 'platform.blades.account-sign-in-methods.labels.default' | translate }}</span>
                   <span ng-if="method.isCustom" title="{{ 'platform.blades.account-sign-in-methods.labels.custom-hint' | translate }}">
                     {{ 'platform.blades.account-sign-in-methods.labels.custom' | translate }} &middot;

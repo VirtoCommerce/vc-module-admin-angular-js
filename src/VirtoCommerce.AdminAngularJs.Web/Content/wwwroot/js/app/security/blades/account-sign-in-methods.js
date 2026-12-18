@@ -209,11 +209,6 @@ angular.module('platformWebApp')
                     canExecuteMethod: function () { return blade.data && blade.data.canUpdateMethods && hasCustom(); }
                 },
                 {
-                    name: 'platform.commands.refresh', icon: 'fa fa-refresh',
-                    executeMethod: blade.refresh,
-                    canExecuteMethod: function () { return true; }
-                },
-                {
                     name: 'platform.blades.account-sign-in-methods.commands.send-link', icon: 'fas fa-envelope',
                     executeMethod: sendLink,
                     canExecuteMethod: canSendLink
