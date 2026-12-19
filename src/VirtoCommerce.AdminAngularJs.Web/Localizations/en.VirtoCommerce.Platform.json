@@ -1309,8 +1309,7 @@
     "platform:security:loginOnBehalf": "Login on behalf of a customer",
     "platform:security:update:signInMethods": "Turn sign-in methods of users on and off (can be limited to account types)",
     "platform:security:update:signInKeys": "Send set-password links to the email of users, unlink SSO logins and revoke passkeys (can be limited to account types)",
-    "platform:security:update:password": "Set temporary passwords of users and create users with a password; the user must change it at the next sign-in (can be limited to account types)",
-    "platform:security:update:email": "Change the email of users (can be limited to account types)"
+    "platform:security:update:credentials": "Give users a new way to sign in: set temporary passwords, create users with a password, change the user name or email, add SSO logins and API keys; a password set this way must be changed at the next sign-in (can be limited to account types)"
   },
   "settings": {
     "VirtoCommerce": {

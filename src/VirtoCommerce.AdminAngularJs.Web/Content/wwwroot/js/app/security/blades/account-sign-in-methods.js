@@ -62,7 +62,7 @@ angular.module('platformWebApp')
                 return isPasswordReady() && blade.data.canUpdateKeys && blade.data.hasEmail;
             }
 
-            // A temporary password is known to whoever sets it (platform:security:update:password)
+            // A temporary password is known to whoever sets it (platform:security:update:credentials)
             function canSetTemporaryPassword() {
                 return isPasswordReady() && blade.data.canSetPassword;
             }

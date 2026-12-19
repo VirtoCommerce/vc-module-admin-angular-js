@@ -27,7 +27,7 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
                 return;
             }
 
-            // Passwords of other users are set in the Sign-in methods blade (a temporary password, platform:security:update:password)
+            // Passwords of other users are set in the Sign-in methods blade (a temporary password, platform:security:update:credentials)
             blade.toolbarCommands = commands.filter((item) => item.meta !== blade.accountLockedState);
         }
 
@@ -110,10 +110,10 @@ angular.module('platformWebApp').controller('platformWebApp.accountDetailControl
             });
         };
 
-        // A set-password link goes to the email: another user's email is changed only with platform:security:update:email
+        // An SSO sign-in links by email and a set-password link goes to it: another user's email is changed only with platform:security:update:credentials
         blade.canChangeEmail = () => {
             return !!blade.currentEntity && (blade.currentEntity.id === authService.id ||
-                authService.checkPermission('platform:security:update:email', blade.securityScopes));
+                authService.checkPermission('platform:security:update:credentials', blade.securityScopes));
         };
 
         blade.hasVerifyEmailPermission = () => {
