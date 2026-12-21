@@ -1210,6 +1210,21 @@
       "restart-application-title": "Start applikasjonen på nytt",
       "terminate": "Avslutt",
       "sessions-terminate-all": "Avslutt alle"
+    },
+    "captcha": {
+      "title": "Rask sikkerhetssjekk",
+      "text": "For å beskytte kontoen, bekreft at du ikke er en robot.",
+      "loading": "Laster sjekken…",
+      "load-error": "Sjekken kunne ikke lastes.",
+      "retry": "Prøv igjen",
+      "cancel": "Avbryt",
+      "close": "Lukk",
+      "simulator-button": "Jeg er ikke en robot",
+      "simulator-note": "Testsjekk: plattformen bruker captcha-simulatoren.",
+      "errors": {
+        "failed": "Sikkerhetssjekken ble ikke bestått. Prøv igjen.",
+        "unavailable": "Sikkerhetssjekken er midlertidig utilgjengelig. Prøv igjen om noen minutter."
+      }
     }
   },
   "permissions": {

@@ -265,6 +265,10 @@ angular.module('platformWebApp', AppDependencies).controller('platformWebApp.app
             if (rejection.xhrStatus === 'abort') {
                 return $q.reject(rejection);
             }
+            // A captcha the user closed or failed is shown by the form that sent the request, not as an error notification
+            if (rejection.data && typeof rejection.data.code === 'string' && rejection.data.code.toUpperCase().indexOf('CAPTCHA_') === 0) {
+                return $q.reject(rejection);
+            }
             if (rejection.status === 401) {
                 $rootScope.$broadcast('unauthorized', rejection);
             }

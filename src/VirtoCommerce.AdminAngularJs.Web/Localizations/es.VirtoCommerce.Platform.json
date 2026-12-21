@@ -1209,6 +1209,21 @@
       "restart-application-title": "Reinicia la aplicación",
       "terminate": "Terminar",
       "sessions-terminate-all": "Terminar todas"
+    },
+    "captcha": {
+      "title": "Comprobación de seguridad rápida",
+      "text": "Para proteger la cuenta, confirme que no es un robot.",
+      "loading": "Cargando la comprobación…",
+      "load-error": "No se pudo cargar la comprobación.",
+      "retry": "Reintentar",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "simulator-button": "No soy un robot",
+      "simulator-note": "Comprobación de prueba: la plataforma usa el simulador de captcha.",
+      "errors": {
+        "failed": "No se superó la comprobación de seguridad. Inténtelo de nuevo.",
+        "unavailable": "La comprobación de seguridad no está disponible temporalmente. Inténtelo de nuevo en unos minutos."
+      }
     }
   },
   "permissions": {

@@ -1209,6 +1209,21 @@
       "restart-application-title": "Reinicie a aplicação",
       "terminate": "Encerrar",
       "sessions-terminate-all": "Encerrar todas"
+    },
+    "captcha": {
+      "title": "Verificação de segurança rápida",
+      "text": "Para proteger a conta, confirme que você não é um robô.",
+      "loading": "Carregando a verificação…",
+      "load-error": "Não foi possível carregar a verificação.",
+      "retry": "Tentar novamente",
+      "cancel": "Cancelar",
+      "close": "Fechar",
+      "simulator-button": "Não sou um robô",
+      "simulator-note": "Verificação de teste: a plataforma usa o simulador de captcha.",
+      "errors": {
+        "failed": "A verificação de segurança não foi concluída. Tente novamente.",
+        "unavailable": "A verificação de segurança está temporariamente indisponível. Tente novamente em alguns minutos."
+      }
     }
   },
   "permissions": {

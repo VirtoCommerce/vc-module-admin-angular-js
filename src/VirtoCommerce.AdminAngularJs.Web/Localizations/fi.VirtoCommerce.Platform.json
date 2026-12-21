@@ -1210,6 +1210,21 @@
       "restart-application-title": "Käynnistä sovellus uudelleen",
       "terminate": "Lopeta",
       "sessions-terminate-all": "Lopeta kaikki"
+    },
+    "captcha": {
+      "title": "Nopea turvatarkistus",
+      "text": "Suojataksesi tilin vahvista, ettet ole robotti.",
+      "loading": "Ladataan tarkistusta…",
+      "load-error": "Tarkistusta ei voitu ladata.",
+      "retry": "Yritä uudelleen",
+      "cancel": "Peruuta",
+      "close": "Sulje",
+      "simulator-button": "En ole robotti",
+      "simulator-note": "Testitarkistus: alusta käyttää captcha-simulaattoria.",
+      "errors": {
+        "failed": "Turvatarkistus ei onnistunut. Yritä uudelleen.",
+        "unavailable": "Turvatarkistus ei ole tilapäisesti käytettävissä. Yritä uudelleen muutaman minuutin kuluttua."
+      }
     }
   },
   "permissions": {

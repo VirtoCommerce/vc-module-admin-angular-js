@@ -1209,6 +1209,21 @@
       "restart-application-title": "Riavvia l'applicazione",
       "terminate": "Termina",
       "sessions-terminate-all": "Termina tutte"
+    },
+    "captcha": {
+      "title": "Controllo di sicurezza rapido",
+      "text": "Per proteggere l'account, conferma di non essere un robot.",
+      "loading": "Caricamento del controllo…",
+      "load-error": "Impossibile caricare il controllo.",
+      "retry": "Riprova",
+      "cancel": "Annulla",
+      "close": "Chiudi",
+      "simulator-button": "Non sono un robot",
+      "simulator-note": "Controllo di prova: la piattaforma usa il simulatore captcha.",
+      "errors": {
+        "failed": "Il controllo di sicurezza non è stato superato. Riprova.",
+        "unavailable": "Il controllo di sicurezza non è temporaneamente disponibile. Riprova tra qualche minuto."
+      }
     }
   },
   "permissions": {

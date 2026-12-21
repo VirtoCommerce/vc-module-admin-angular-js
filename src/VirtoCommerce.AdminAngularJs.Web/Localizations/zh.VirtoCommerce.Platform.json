@@ -1209,6 +1209,21 @@
       "restart-application-title": "重新启动应用程序",
       "terminate": "终止",
       "sessions-terminate-all": "终止所有"
+    },
+    "captcha": {
+      "title": "快速安全验证",
+      "text": "为保护账户，请确认您不是机器人。",
+      "loading": "正在加载验证…",
+      "load-error": "无法加载验证。",
+      "retry": "重试",
+      "cancel": "取消",
+      "close": "关闭",
+      "simulator-button": "我不是机器人",
+      "simulator-note": "测试验证：平台使用 captcha 模拟器。",
+      "errors": {
+        "failed": "未通过安全验证。请重试。",
+        "unavailable": "安全验证暂时不可用。请几分钟后重试。"
+      }
     }
   },
   "permissions": {

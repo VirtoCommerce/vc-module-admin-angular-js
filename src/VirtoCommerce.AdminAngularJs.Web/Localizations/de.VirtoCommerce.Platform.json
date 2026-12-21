@@ -1211,6 +1211,21 @@
       "restart-application-title": "Anwendung neu starten",
       "terminate": "Beenden",
       "sessions-terminate-all": "Alle beenden"
+    },
+    "captcha": {
+      "title": "Kurze Sicherheitsprüfung",
+      "text": "Bestätigen Sie zum Schutz des Kontos, dass Sie kein Roboter sind.",
+      "loading": "Prüfung wird geladen…",
+      "load-error": "Die Prüfung konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "cancel": "Abbrechen",
+      "close": "Schließen",
+      "simulator-button": "Ich bin kein Roboter",
+      "simulator-note": "Testprüfung: Die Plattform verwendet den Captcha-Simulator.",
+      "errors": {
+        "failed": "Die Sicherheitsprüfung wurde nicht bestanden. Bitte versuchen Sie es erneut.",
+        "unavailable": "Die Sicherheitsprüfung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in einigen Minuten erneut."
+      }
     }
   },
   "permissions": {
