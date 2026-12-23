@@ -94,7 +94,8 @@
           "environment-name": "Название среды",
           "is-64-bit-os": "64-битная операционная система",
           "is-64-bit-process": "64-битный процесс",
-          "database-provider": "Провайдер базы данных"
+          "database-provider": "Провайдер базы данных",
+          "runtime-identifier": "Идентификатор среды выполнения"
         }
       },
       "asset-list": {
