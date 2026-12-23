@@ -1244,8 +1244,9 @@
       },
       "disable-sign-in-methods": {
         "title": "Turn off sign-in methods?",
-        "message": "{{user}} will no longer be able to sign in with the methods you turned off, and will be signed out everywhere.",
-        "message-password": "The password of {{user}} will be removed and {{user}} will be signed out everywhere. To turn password sign-in on again, a new password must be set."
+        "message": "Turn off {{methods}} for {{user}}? {{user}} will no longer be able to sign in with them and will be signed out everywhere. {{note}}",
+        "message-password": "Turn off {{methods}} for {{user}}? The password of {{user}} will be removed and {{user}} will be signed out everywhere. To turn password sign-in on again, a new password must be set. {{note}}",
+        "all-off": "With every method off, {{user}} can only use API keys."
       },
       "unlink-sign-in-key": {
         "title": "Unlink SSO login?",

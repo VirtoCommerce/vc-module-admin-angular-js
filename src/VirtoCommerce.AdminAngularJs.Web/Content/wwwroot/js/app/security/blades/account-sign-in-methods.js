@@ -119,6 +119,9 @@ angular.module('platformWebApp')
                 var password = findMethod('Password');
                 var disablesPassword = password && $scope.isDisabledNow(password) && password.keys.length > 0;
                 var disablesAny = _.some(blade.currentEntities, $scope.isDisabledNow);
+                // Every method turned off is named; with none left on, the account can only use API keys
+                var turnedOff = _.filter(blade.currentEntities, $scope.isDisabledNow);
+                var noneActive = blade.currentEntities.length > 0 && !_.some(blade.currentEntities, function (x) { return x.isActive; });
 
                 var doSave = function () {
                     blade.isLoading = true;
@@ -139,7 +142,11 @@ angular.module('platformWebApp')
                     id: 'confirmDisableSignInMethods',
                     title: 'platform.dialogs.disable-sign-in-methods.title',
                     message: disablesPassword ? 'platform.dialogs.disable-sign-in-methods.message-password' : 'platform.dialogs.disable-sign-in-methods.message',
-                    messageValues: { user: blade.data.userName },
+                    messageValues: {
+                        user: blade.data.userName,
+                        methods: _.map(turnedOff, function (x) { return x.displayName || x.name; }).join(', '),
+                        note: noneActive ? $translate.instant('platform.dialogs.disable-sign-in-methods.all-off', { user: blade.data.userName }) : ''
+                    },
                     callback: function (confirmed) {
                         if (confirmed) {
                             doSave();
