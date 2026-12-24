@@ -379,6 +379,11 @@ angular.module('platformWebApp')
                 template: '$(Platform)/Scripts/app/security/widgets/accountApiWidget.tpl.html',
             }, 'accountDetail');
             widgetService.registerWidget({
+                controller: 'platformWebApp.accountSignInMethodsWidgetController',
+                template: '$(Platform)/Scripts/app/security/widgets/accountSignInMethodsWidget.html',
+                permission: 'platform:security:read'
+            }, 'accountDetail');
+            widgetService.registerWidget({
                 controller: 'platformWebApp.accountSessionsWidgetController',
                 template: '$(Platform)/Scripts/app/security/widgets/accountSessionsWidget.html'
             }, 'accountDetail');
@@ -403,6 +408,7 @@ angular.module('platformWebApp')
                             break;
                         case 'Password':
                             signInMethodService.extendSignInMethod(signInMethod.name, {
+                                title: 'platform.blades.sign-in-methods-list.labels.password',
                                 keyTemplateUrl: '$(Platform)/Scripts/app/userProfile/templates/password-sign-in-key.html',
                                 noKeysTitle: 'platform.blades.sign-in-methods-list.labels.password-not-set',
                                 createKey: function () {
