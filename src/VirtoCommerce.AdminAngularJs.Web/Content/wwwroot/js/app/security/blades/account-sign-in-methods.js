@@ -1,7 +1,7 @@
 angular.module('platformWebApp')
     .controller('platformWebApp.accountSignInMethodsController', [
-        '$scope', '$translate', 'platformWebApp.accounts', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService',
-        function ($scope, $translate, accounts, bladeNavigationService, dialogService) {
+        '$scope', '$translate', 'platformWebApp.accounts', 'platformWebApp.bladeNavigationService', 'platformWebApp.dialogService', 'platformWebApp.signInMethodService',
+        function ($scope, $translate, accounts, bladeNavigationService, dialogService, signInMethodService) {
             var blade = $scope.blade;
             blade.headIcon = 'fas fa-key';
             blade.title = 'platform.blades.account-sign-in-methods.title';
@@ -67,6 +67,17 @@ angular.module('platformWebApp')
                 return isPasswordReady() && blade.data.canSetPassword;
             }
 
+            $scope.getTitle = signInMethodService.getTitle;
+
+            function translateTitle(method) {
+                return $translate.instant($scope.getTitle(method));
+            }
+
+            // With every method off, the account can only use API keys
+            $scope.isNoneActive = function () {
+                return !_.isEmpty(blade.currentEntities) && !_.some(blade.currentEntities, function (x) { return x.isActive; });
+            };
+
             $scope.isDisabledNow = function (method) {
                 var saved = blade.data && _.findWhere(blade.data.methods, { name: method.name });
                 return saved && saved.isActive && !method.isActive;
@@ -92,7 +103,7 @@ angular.module('platformWebApp')
                     id: 'confirmRemoveSignInKey',
                     title: isExternal ? 'platform.dialogs.unlink-sign-in-key.title' : 'platform.dialogs.revoke-sign-in-key.title',
                     message: isExternal ? 'platform.dialogs.unlink-sign-in-key.message' : 'platform.dialogs.revoke-sign-in-key.message',
-                    messageValues: { method: method.displayName || method.name, key: key.name || key.id, user: blade.data.userName },
+                    messageValues: { method: translateTitle(method), key: key.name || key.id, user: blade.data.userName },
                     callback: function (confirmed) {
                         if (!confirmed) {
                             return;
@@ -119,9 +130,8 @@ angular.module('platformWebApp')
                 var password = findMethod('Password');
                 var disablesPassword = password && $scope.isDisabledNow(password) && password.keys.length > 0;
                 var disablesAny = _.some(blade.currentEntities, $scope.isDisabledNow);
-                // Every method turned off is named; with none left on, the account can only use API keys
+                // Every method turned off is named
                 var turnedOff = _.filter(blade.currentEntities, $scope.isDisabledNow);
-                var noneActive = blade.currentEntities.length > 0 && !_.some(blade.currentEntities, function (x) { return x.isActive; });
 
                 var doSave = function () {
                     blade.isLoading = true;
@@ -144,8 +154,8 @@ angular.module('platformWebApp')
                     message: disablesPassword ? 'platform.dialogs.disable-sign-in-methods.message-password' : 'platform.dialogs.disable-sign-in-methods.message',
                     messageValues: {
                         user: blade.data.userName,
-                        methods: _.map(turnedOff, function (x) { return x.displayName || x.name; }).join(', '),
-                        note: noneActive ? $translate.instant('platform.dialogs.disable-sign-in-methods.all-off', { user: blade.data.userName }) : ''
+                        methods: _.map(turnedOff, translateTitle).join(', '),
+                        note: $scope.isNoneActive() ? $translate.instant('platform.dialogs.disable-sign-in-methods.all-off', { user: blade.data.userName }) : ''
                     },
                     callback: function (confirmed) {
                         if (confirmed) {

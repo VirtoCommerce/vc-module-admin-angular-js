@@ -871,6 +871,7 @@
       "sign-in-methods-list": {
         "title": "Способы входа",
         "labels": {
+          "password": "Пароль",
           "no-keys": "Нет ключей",
           "unnamed-key": "Ключ без имени",
           "password-set": "Пароль задан",

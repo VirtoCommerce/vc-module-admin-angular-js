@@ -872,6 +872,7 @@
       "sign-in-methods-list": {
         "title": "サインイン方法",
         "labels": {
+          "password": "パスワード",
           "no-keys": "キーがありません",
           "unnamed-key": "名前のないキー",
           "password-set": "パスワードは設定されています",

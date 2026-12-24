@@ -872,6 +872,7 @@
       "sign-in-methods-list": {
         "title": "登录方式",
         "labels": {
+          "password": "密码",
           "no-keys": "没有密钥",
           "unnamed-key": "未命名的密钥",
           "password-set": "已设置密码",

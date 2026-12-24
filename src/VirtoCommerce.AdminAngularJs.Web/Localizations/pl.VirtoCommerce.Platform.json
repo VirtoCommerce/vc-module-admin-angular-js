@@ -872,6 +872,7 @@
       "sign-in-methods-list": {
         "title": "Metody logowania",
         "labels": {
+          "password": "Hasło",
           "no-keys": "Brak kluczy",
           "unnamed-key": "Klucz bez nazwy",
           "password-set": "Hasło jest ustawione",

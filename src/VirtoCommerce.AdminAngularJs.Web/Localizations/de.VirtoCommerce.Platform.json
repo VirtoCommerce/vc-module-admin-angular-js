@@ -871,6 +871,7 @@
       "sign-in-methods-list": {
         "title": "Anmeldemethoden",
         "labels": {
+          "password": "Passwort",
           "no-keys": "Keine Schlüssel",
           "unnamed-key": "Unbenannter Schlüssel",
           "password-set": "Passwort ist festgelegt",

@@ -872,6 +872,7 @@
       "sign-in-methods-list": {
         "title": "Métodos de inicio de sesión",
         "labels": {
+          "password": "Contraseña",
           "no-keys": "Sin claves",
           "unnamed-key": "Clave sin nombre",
           "password-set": "La contraseña está establecida",

@@ -870,6 +870,7 @@
       "sign-in-methods-list": {
         "title": "Kirjautumistavat",
         "labels": {
+          "password": "Salasana",
           "no-keys": "Ei avaimia",
           "unnamed-key": "Nimetön avain",
           "password-set": "Salasana on asetettu",

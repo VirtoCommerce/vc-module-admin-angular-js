@@ -408,6 +408,7 @@ angular.module('platformWebApp')
                             break;
                         case 'Password':
                             signInMethodService.extendSignInMethod(signInMethod.name, {
+                                title: 'platform.blades.sign-in-methods-list.labels.password',
                                 keyTemplateUrl: '$(Platform)/Scripts/app/userProfile/templates/password-sign-in-key.html',
                                 noKeysTitle: 'platform.blades.sign-in-methods-list.labels.password-not-set',
                                 createKey: function () {

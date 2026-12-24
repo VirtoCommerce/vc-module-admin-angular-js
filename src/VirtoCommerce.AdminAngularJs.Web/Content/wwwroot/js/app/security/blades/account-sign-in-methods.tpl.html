@@ -8,6 +8,9 @@
       <div class="note" ng-if="blade.linkSent">
         <i class="fas fa-check"></i> {{ 'platform.blades.account-sign-in-methods.labels.link-sent' | translate }}
       </div>
+      <div class="note warning" ng-if="isNoneActive()">
+        <i class="fas fa-exclamation-triangle"></i> {{ 'platform.dialogs.disable-sign-in-methods.all-off' | translate:{ user: blade.data.userName } }}
+      </div>
       <div class="table-wrapper">
         <table class="table">
           <tbody>
@@ -25,7 +28,7 @@
               </td>
               <td class="table-col">
                 <img ng-if="method.logoUrl" ng-src="{{method.logoUrl}}" alt="" style="height:16px;vertical-align:middle;margin-right:6px">
-                <span class="table-t">{{method.displayName || method.name}}</span>
+                <span class="table-t">{{ getTitle(method) | translate }}</span>
                 <div class="list-descr" style="font-size:12px;line-height:1.4;color:#999">
                   <span ng-if="!method.isCustom" title="{{ 'platform.blades.account-sign-in-methods.labels.default-hint' | translate:{ type: blade.data.accountType } }}">{{ 'platform.blades.account-sign-in-methods.labels.default' | translate }}</span>
                   <span ng-if="method.isCustom" title="{{ 'platform.blades.account-sign-in-methods.labels.custom-hint' | translate }}">

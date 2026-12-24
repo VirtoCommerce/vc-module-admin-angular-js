@@ -870,6 +870,7 @@
       "sign-in-methods-list": {
         "title": "Sign-in methods",
         "labels": {
+          "password": "Password",
           "no-keys": "No keys",
           "unnamed-key": "Unnamed key",
           "password-set": "Password is set",

@@ -870,6 +870,7 @@
       "sign-in-methods-list": {
         "title": "Påloggingsmetoder",
         "labels": {
+          "password": "Passord",
           "no-keys": "Ingen nøkler",
           "unnamed-key": "Navnløs nøkkel",
           "password-set": "Passord er angitt",

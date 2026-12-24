@@ -872,6 +872,7 @@
       "sign-in-methods-list": {
         "title": "Méthodes de connexion",
         "labels": {
+          "password": "Mot de passe",
           "no-keys": "Aucune clé",
           "unnamed-key": "Clé sans nom",
           "password-set": "Le mot de passe est défini",
