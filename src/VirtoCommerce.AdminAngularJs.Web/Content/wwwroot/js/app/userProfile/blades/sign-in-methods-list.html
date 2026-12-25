@@ -12,7 +12,10 @@
             <div class="sign-in-key__template" ng-include="getKeyTemplateUrl(signInMethod)"></div>
             <a href="" ng-if="signInMethod.canDeleteKey" ng-click="deleteKey(signInMethod, key)" title="{{ 'platform.commands.delete' | translate }}"><span class="fas fa-trash-alt"></span></a>
           </div>
-          <div class="list-descr" ng-if="!signInMethod.keys.length">{{ getNoKeysTitle(signInMethod) | translate }}</div>
+          <div class="list-descr" ng-if="signInMethod.isActive === false">
+            <i class="fas fa-lock"></i> {{ (signInMethod.kind === 'Password' ? 'platform.blades.sign-in-methods-list.labels.password-disabled' : 'platform.blades.sign-in-methods-list.labels.method-disabled') | translate }}
+          </div>
+          <div class="list-descr" ng-if="signInMethod.isActive !== false && !signInMethod.keys.length">{{ getNoKeysTitle(signInMethod) | translate }}</div>
         </div>
       </div>
     </div>

@@ -18,9 +18,7 @@ angular.module('platformWebApp')
                 bladeNavigationService.setError(error, blade);
             }
 
-            $scope.getTitle = function (signInMethod) {
-                return signInMethod.title || signInMethod.displayName;
-            };
+            $scope.getTitle = signInMethodService.getTitle;
 
             $scope.createKey = function (signInMethod) {
                 blade.isLoading = true;
