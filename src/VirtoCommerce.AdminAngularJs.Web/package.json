@@ -23,9 +23,10 @@
     "webpack-cli": "^4.10.0"
   },
   "dependencies": {
-    "@microsoft/signalr": "^8.0.7",
     "@fortawesome/fontawesome-free": "~5.15.2",
+    "@microsoft/signalr": "^8.0.7",
     "@uirouter/angularjs": "~1.0.20",
+    "altcha": "3.9.0",
     "angular": "1.8.3",
     "angular-animate": "1.8.3",
     "angular-cookies": "1.8.3",

@@ -11,6 +11,7 @@
         "@fortawesome/fontawesome-free": "~5.15.2",
         "@microsoft/signalr": "^8.0.7",
         "@uirouter/angularjs": "~1.0.20",
+        "altcha": "3.9.0",
         "angular": "1.8.3",
         "angular-animate": "1.8.3",
         "angular-cookies": "1.8.3",
@@ -609,6 +610,15 @@
         "ajv": {
           "optional": true
         }
+      }
+    },
+    "node_modules/altcha": {
+      "version": "3.9.0",
+      "resolved": "https://registry.npmjs.org/altcha/-/altcha-3.9.0.tgz",
+      "integrity": "sha512-j/EvSmQeMIdpi3PQEjtZ0mwyJ6ambk4BtITCLwHJ6vgdBFFIQ9Z7Y6O0ga2yk7kOeseoz8E6TEgCrrb7Bu2pUA==",
+      "license": "MIT",
+      "dependencies": {
+        "hash-wasm": "^4.13.0"
       }
     },
     "node_modules/angular": {
@@ -1665,6 +1675,12 @@
       "engines": {
         "node": ">=8"
       }
+    },
+    "node_modules/hash-wasm": {
+      "version": "4.13.0",
+      "resolved": "https://registry.npmjs.org/hash-wasm/-/hash-wasm-4.13.0.tgz",
+      "integrity": "sha512-GrWl7wsV46fKIXQZB5ebskLZLAmKL6d9RS0fspCxDeQyjoNu1AfTJTMLPOJyfzaQm0ldFiwFN21/w+sE/kgEFQ==",
+      "license": "MIT"
     },
     "node_modules/hasown": {
       "version": "2.0.2",

@@ -25,6 +25,8 @@ module.exports = (env, argv) => {
         output: {
             path: rootPath,
             filename: '[name].js',
+            // Parts loaded on demand; the hash keeps a browser from mixing them with bundles of another version
+            chunkFilename: '[name].[contenthash].js',
             clean: true
         },
         module: {
@@ -85,6 +87,7 @@ module.exports = (env, argv) => {
         plugins: [
             new MiniCssExtractPlugin({
                 filename: 'style.css',
+                chunkFilename: '[name].[contenthash].css',
             }),
             new webpack.ProvidePlugin({
                 $: 'jquery',

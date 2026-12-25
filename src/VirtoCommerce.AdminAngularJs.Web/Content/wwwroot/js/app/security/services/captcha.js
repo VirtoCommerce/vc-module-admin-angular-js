@@ -78,6 +78,11 @@ angular.module('platformWebApp')
                         }).then(function () {
                             return window.grecaptcha.execute(challenge.siteKey, { action: challenge.action });
                         }).then(callbacks.onToken);
+                    case 'Altcha':
+                        // Part of our own bundles, loaded only when this provider is used. High priority: the browser holds back other scripts while analytics does not answer
+                        return $q.when(import(/* webpackFetchPriority: "high" */ '../../../../src/js/altcha.js')).then(function (altcha) {
+                            return altcha.renderAltcha(container, challenge, language, callbacks);
+                        });
                     default:
                         return $q.reject();
                 }
