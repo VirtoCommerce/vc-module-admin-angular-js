@@ -1,0 +1,97 @@
+// The security check (captcha) the platform asks for at sign-in and password reset: a dialog over the sign-in page
+.vc-captcha
+  position: fixed
+  inset: 0
+  z-index: 10000
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 16px
+  font-family: 'Lato', sans-serif
+
+  & *
+    box-sizing: border-box
+
+  &__backdrop
+    position: absolute
+    inset: 0
+    background: rgba(17, 24, 39, 0.55)
+
+  &__dialog
+    position: relative
+    display: flex
+    flex-direction: column
+    gap: 16px
+    width: 100%
+    max-width: 440px
+    padding: 24px
+    background: var(--vc-bg-ffffff, #FFFFFF)
+    border-radius: 6px
+    box-shadow: 4px 6px 25px rgba(64, 102, 166, 0.14)
+
+  &__head
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 12px
+
+  &__title
+    margin: 0
+    color: var(--vc-fg-334c58, #334C58)
+    font-weight: 700
+    font-size: 18px
+    line-height: 23px
+
+  &__close
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 32px
+    height: 32px
+    padding: 0
+    border: 0
+    border-radius: 4px
+    background: transparent
+    color: var(--vc-fg-334c58, #334C58)
+    font-size: 24px
+    line-height: 1
+    cursor: pointer
+    &:hover
+      background: var(--vc-bd-e5f1ef, #E5F1EF)
+
+  &__text
+    margin: 0
+    color: var(--vc-fg-334c58, #334C58)
+    font-size: 14px
+    line-height: 20px
+
+  &__widget
+    display: flex
+    justify-content: center
+    min-height: 65px
+
+  &__simulator
+    display: flex
+    flex-direction: column
+    gap: 8px
+
+  &__simulator-button
+    width: 100%
+
+  &__note
+    color: var(--vc-fg-8e9aa5, #8E9AA5)
+    font-size: 12px
+    line-height: 16px
+
+  &__buttons
+    display: flex
+    justify-content: flex-end
+
+  @media (max-width: 480px)
+    align-items: flex-end
+    padding: 0
+    &__dialog
+      max-width: none
+      border-radius: 6px 6px 0 0
+    &__buttons .vc-button
+      width: 100%

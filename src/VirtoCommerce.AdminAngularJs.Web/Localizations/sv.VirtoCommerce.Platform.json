@@ -1276,6 +1276,21 @@
       "restart-application-title": "Starta om applikation",
       "terminate": "Avsluta",
       "sessions-terminate-all": "Avsluta alla"
+    },
+    "captcha": {
+      "title": "Snabb säkerhetskontroll",
+      "text": "Bekräfta att du inte är en robot för att skydda kontot.",
+      "loading": "Läser in kontrollen…",
+      "load-error": "Kontrollen kunde inte läsas in.",
+      "retry": "Försök igen",
+      "cancel": "Avbryt",
+      "close": "Stäng",
+      "simulator-button": "Jag är inte en robot",
+      "simulator-note": "Testkontroll: plattformen använder captcha-simulatorn.",
+      "errors": {
+        "failed": "Säkerhetskontrollen godkändes inte. Försök igen.",
+        "unavailable": "Säkerhetskontrollen är tillfälligt otillgänglig. Försök igen om några minuter."
+      }
     }
   },
   "permissions": {
