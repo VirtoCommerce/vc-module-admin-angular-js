@@ -65,6 +65,13 @@
     font-size: 14px
     line-height: 20px
 
+  // Always in the page for screen readers: while empty it takes no gap of the dialog
+  &__messages
+    margin-bottom: -16px
+    outline: none
+    & > * > *
+      margin-bottom: 16px
+
   &__widget
     display: flex
     justify-content: center

@@ -3,8 +3,8 @@ angular.module('platformWebApp')
      * Shows the security check (captcha) the platform asked for and returns the token, or null when the user closes it.
      * Only the provider the platform named is loaded, and only when a check is needed. Checks are shown one at a time.
      */
-    .factory('platformWebApp.captchaChallengeService', ['$q', '$rootScope', '$compile', '$document', '$timeout', '$translate',
-        function ($q, $rootScope, $compile, $document, $timeout, $translate) {
+    .factory('platformWebApp.captchaChallengeService', ['$q', '$rootScope', '$compile', '$document', '$timeout', '$translate', 'platformWebApp.themeService',
+        function ($q, $rootScope, $compile, $document, $timeout, $translate, themeService) {
             var scripts = {};
             var pending = $q.resolve();
 
@@ -17,10 +17,17 @@ angular.module('platformWebApp')
                 '      <button type="button" class="vc-captcha__close" ng-click="cancel()" aria-label="{{ \'platform.captcha.close\' | translate }}">&times;</button>' +
                 '    </div>' +
                 '    <p class="vc-captcha__text">{{ \'platform.captcha.text\' | translate }}</p>' +
-                '    <div class="vc-loader" ng-if="loading"><div class="vc-loader__text">{{ \'platform.captcha.loading\' | translate }}</div><div class="vc-loader__line"></div></div>' +
-                '    <div class="vc-alert vc-alert--error" ng-if="failed">' +
-                '      <svg class="vc-alert__icon"><use href="/images/error.svg#icon"></use></svg>' +
-                '      <div class="vc-alert__text">{{ \'platform.captcha.load-error\' | translate }} <a href="" class="vc-link" ng-click="render()">{{ \'platform.captcha.retry\' | translate }}</a></div>' +
+                // The live regions stay while empty: screen readers announce only what changes inside an existing one
+                '    <div class="vc-captcha__messages" tabindex="-1">' +
+                '      <div role="status">' +
+                '        <div class="vc-loader" ng-if="loading"><div class="vc-loader__text">{{ \'platform.captcha.loading\' | translate }}</div><div class="vc-loader__line"></div></div>' +
+                '      </div>' +
+                '      <div role="alert">' +
+                '        <div class="vc-alert vc-alert--error" ng-if="failed">' +
+                '          <svg class="vc-alert__icon"><use href="/images/error.svg#icon"></use></svg>' +
+                '          <div class="vc-alert__text">{{ \'platform.captcha.load-error\' | translate }} <a href="" class="vc-link" ng-click="retry()">{{ \'platform.captcha.retry\' | translate }}</a></div>' +
+                '        </div>' +
+                '      </div>' +
                 '    </div>' +
                 '    <div class="vc-captcha__simulator" ng-if="isSimulator">' +
                 '      <button type="button" class="vc-button vc-button--outlined vc-captcha__simulator-button" ng-click="pass()">{{ \'platform.captcha.simulator-button\' | translate }}</button>' +
@@ -55,6 +62,7 @@ angular.module('platformWebApp')
                 var language = $translate.use() || 'en';
                 var options = {
                     sitekey: challenge.siteKey,
+                    theme: themeService.isDark() ? 'dark' : 'light',
                     callback: callbacks.onToken,
                     'expired-callback': callbacks.onExpired,
                     'error-callback': callbacks.onError
@@ -63,7 +71,7 @@ angular.module('platformWebApp')
                 switch (challenge.provider) {
                     case 'Turnstile':
                         return loadScript('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit').then(function () {
-                            var id = window.turnstile.render(container, angular.extend(options, { action: challenge.action, theme: 'auto', language: language }));
+                            var id = window.turnstile.render(container, angular.extend(options, { action: challenge.action, language: language }));
                             return function () { window.turnstile.remove(id); };
                         });
                     case 'HCaptcha':
@@ -167,6 +175,12 @@ angular.module('platformWebApp')
                     });
                 };
 
+                scope.retry = function () {
+                    // The link disappears with the error: the focus stays in the dialog, next to the loading message
+                    element[0].querySelector('.vc-captcha__messages').focus();
+                    scope.render();
+                };
+
                 $timeout(function () {
                     var cancelButton = element[0].querySelector('.vc-captcha__cancel');
                     if (cancelButton) {
@@ -195,7 +209,7 @@ angular.module('platformWebApp')
      * When the platform refuses a request for a captcha (403 CAPTCHA_REQUIRED or CAPTCHA_INVALID with the widget to show),
      * shows the check and repeats the request once with the token. The back office sign-in and password reset get it this way.
      */
-    .factory('platformWebApp.captchaInterceptor', ['$q', '$injector', function ($q, $injector) {
+    .factory('platformWebApp.captchaInterceptor', ['$q', '$injector', 'platformWebApp.urlHelper', function ($q, $injector, urlHelper) {
         var retryableCodes = ['CAPTCHA_REQUIRED', 'CAPTCHA_INVALID'];
 
         return {
@@ -204,7 +218,8 @@ angular.module('platformWebApp')
                 var code = data && typeof data.code === 'string' ? data.code.toUpperCase() : null;
                 var config = rejection && rejection.config;
 
-                if (!config || config.captchaRetried || retryableCodes.indexOf(code) < 0 || !data.captcha) {
+                // Another host can't ask for the platform's check, nor get its token
+                if (!config || config.captchaRetried || !urlHelper.isLocalUrl(config.url) || retryableCodes.indexOf(code) < 0 || !data.captcha) {
                     return $q.reject(rejection);
                 }
 
