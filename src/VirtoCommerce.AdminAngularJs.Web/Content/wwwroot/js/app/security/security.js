@@ -305,7 +305,9 @@ angular.module('platformWebApp')
                     {
                         name: "isAdministrator",
                         title: "platform.blades.account-detail.labels.is-administrator",
-                        valueType: "Boolean",
+                        // only administrators and users with platform:security:update:administrator may grant or revoke it;
+                        // the others see it read-only, so they know whether the account is an administrator
+                        templateUrl: "accountIsAdministrator.html",
                         priority: 0
                     },
                     {
@@ -369,11 +371,17 @@ angular.module('platformWebApp')
             }, 'accountDetail');
             widgetService.registerWidget({
                 controller: 'platformWebApp.changeLog.operationsWidgetController',
-                template: '$(Platform)/Scripts/app/changeLog/widgets/operations-widget.tpl.html'
+                template: '$(Platform)/Scripts/app/changeLog/widgets/operations-widget.tpl.html',
+                permission: 'platform:changelog:read'
             }, 'accountDetail');
             widgetService.registerWidget({
                 controller: 'platformWebApp.accountApiWidgetController',
                 template: '$(Platform)/Scripts/app/security/widgets/accountApiWidget.tpl.html',
+            }, 'accountDetail');
+            widgetService.registerWidget({
+                controller: 'platformWebApp.accountSignInMethodsWidgetController',
+                template: '$(Platform)/Scripts/app/security/widgets/accountSignInMethodsWidget.html',
+                permission: 'platform:security:read'
             }, 'accountDetail');
             widgetService.registerWidget({
                 controller: 'platformWebApp.accountSessionsWidgetController',
@@ -400,6 +408,7 @@ angular.module('platformWebApp')
                             break;
                         case 'Password':
                             signInMethodService.extendSignInMethod(signInMethod.name, {
+                                title: 'platform.blades.sign-in-methods-list.labels.password',
                                 keyTemplateUrl: '$(Platform)/Scripts/app/userProfile/templates/password-sign-in-key.html',
                                 noKeysTitle: 'platform.blades.sign-in-methods-list.labels.password-not-set',
                                 createKey: function () {

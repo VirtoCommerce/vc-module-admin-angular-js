@@ -4,12 +4,10 @@
     <div class="inner-block">
       <form class="form" name="formScope" ng-init="setForm(formScope)">
         <div class="form-group">
-          <va-setting-value-select blade="blade"
-                                   label="'platform.blades.account-detail.labels.account-type' | translate"
-                                   placeholder="'platform.blades.account-detail.placeholders.account-type' | translate"
-                                   setting="'VirtoCommerce.Platform.Security.AccountTypes'"
-                                   ng-model="blade.currentEntity.userType"
-                                   allow-clear></va-setting-value-select>
+          <va-account-option-select items="blade.accountTypeItems"
+                                     label="'platform.blades.account-detail.labels.account-type' | translate"
+                                     placeholder="'platform.blades.account-detail.placeholders.account-type' | translate"
+                                     ng-model="blade.currentEntity.userType"></va-account-option-select>
         </div>
         <div class="form-group">
           <label class="form-label">{{ 'platform.blades.new-account-wizard.labels.login' | translate }}</label>
@@ -24,21 +22,35 @@
           </div>
         </div>
         <div class="form-group">
-          <va-setting-value-select blade="blade"
-                                   label="'platform.blades.account-detail.labels.status' | translate"
-                                   placeholder="'platform.blades.account-detail.placeholders.status' | translate"
-                                   setting="'VirtoCommerce.Other.AccountStatuses'"
-                                   ng-model="blade.currentEntity.status"
-                                   allow-clear></va-setting-value-select>
+          <va-account-option-select items="blade.accountStatusItems"
+                                     label="'platform.blades.account-detail.labels.status' | translate"
+                                     placeholder="'platform.blades.account-detail.placeholders.status' | translate"
+                                     ng-model="blade.currentEntity.status"
+                                     allow-clear="true"></va-account-option-select>
         </div>
-        <div class="form-group">
+        <div class="form-group" ng-if="blade.canSetPassword">
+          <label class="form-label">{{ 'platform.blades.new-account-wizard.labels.set-password' | translate }}</label>
+          <div class="form-input">
+            <label class="form-label __switch">
+              <input type="checkbox" ng-model="blade.setPassword">
+              <span class="switch"></span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group" ng-if="!blade.setPassword">
+          <div class="note">
+            <i class="fas fa-info-circle"></i>
+            {{ (isCustomerAccountType() ? 'platform.blades.new-account-wizard.labels.no-password-customer' : 'platform.blades.new-account-wizard.labels.no-password') | translate }}
+          </div>
+        </div>
+        <div class="form-group" ng-if="blade.setPassword">
           <label class="form-label">{{ 'platform.blades.new-account-wizard.labels.password' | translate }}</label>
           <va-password-input password-placeholder="{{ 'platform.blades.new-account-wizard.placeholders.password' | translate }}"
                              password-too-weak-message="{{ 'platform.blades.new-account-wizard.validations.password-too-weak' | translate }}"
                              run-password-validation="validatePasswordAsync(value)"
                              new-password="blade.currentEntity.password" />
         </div>
-        <div class="form-group">
+        <div class="form-group" ng-if="blade.setPassword">
           <label class="form-label">{{ 'platform.blades.new-account-wizard.labels.repeat-password' | translate }}</label>
           <div class="form-input">
             <input name="passwordConfirmation"

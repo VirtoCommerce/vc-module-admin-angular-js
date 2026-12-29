@@ -16,6 +16,11 @@ angular.module('platformWebApp')
             extendSignInMethod: function (name, extension) {
                 extensions[name] = extension;
             },
+            // A localization key or a plain name: the title a module registered for the method, else its name
+            getTitle: function (signInMethod) {
+                const extension = extensions[signInMethod.name];
+                return (extension && extension.title) || signInMethod.displayName || signInMethod.name;
+            },
             onSignInMethodsLoaded: function (callback) {
                 return signInMethodsLoading.then(callback);
             },
