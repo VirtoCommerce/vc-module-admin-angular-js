@@ -38,6 +38,7 @@ a
     color: var(--vc-link-hover)
 
 /* Blade loading states */
+$bladeErrorHeight: 34px
 .blade .blade-head .blade-status
   height: 3px
   .progress-bar
@@ -51,11 +52,25 @@ a
   .status-message
     background: var(--vc-danger-soft)
     color: var(--vc-danger-ink)
-    height: 34px
+    height: $bladeErrorHeight
     .link-error-details
       color: var(--vc-danger-ink)
       &:hover
         color: var(--vc-danger)
+// The error bar takes the top row of the head, so the icon, title and toolbar move below it
+// (offsets of _modern.sass and the 127/80px head of _base-modules.sass, plus the bar)
+.blade .blade-head.blade-head__error
+  height: 127px + $bladeErrorHeight
+  &.blade-head__no-toolbar
+    height: 80px + $bladeErrorHeight
+  .blade-header
+    top: 10px + $bladeErrorHeight
+  .blade-toolbar
+    top: 70px + $bladeErrorHeight
+  ~ .blade-container
+    height: calc(100% - #{130px + $bladeErrorHeight})
+    &.__no-toolbar
+      height: calc(100% - #{80px + $bladeErrorHeight})
 .blade .loader span
   background: var(--vc-primary)
   border-radius: 9999px
