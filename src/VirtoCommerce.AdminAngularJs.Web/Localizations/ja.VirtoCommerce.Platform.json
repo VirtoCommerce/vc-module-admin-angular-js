@@ -1278,6 +1278,21 @@
       "restart-application-title": "アプリケーションを再起動します",
       "terminate": "終了",
       "sessions-terminate-all": "すべて終了"
+    },
+    "captcha": {
+      "title": "簡単なセキュリティチェック",
+      "text": "アカウントを保護するため、ロボットではないことを確認してください。",
+      "loading": "チェックを読み込んでいます…",
+      "load-error": "チェックを読み込めませんでした。",
+      "retry": "再試行",
+      "cancel": "キャンセル",
+      "close": "閉じる",
+      "simulator-button": "私はロボットではありません",
+      "simulator-note": "テスト用チェック: プラットフォームは captcha シミュレーターを使用しています。",
+      "errors": {
+        "failed": "セキュリティチェックに合格しませんでした。もう一度お試しください。",
+        "unavailable": "セキュリティチェックは一時的に利用できません。数分後にもう一度お試しください。"
+      }
     }
   },
   "permissions": {

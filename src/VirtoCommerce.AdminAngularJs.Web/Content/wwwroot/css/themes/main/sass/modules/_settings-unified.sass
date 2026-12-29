@@ -249,3 +249,20 @@ legend:hover .settings-copy-link
         &:hover
             background: var(--vc-bg-d2492f, #d2492f)
             color: var(--vc-fg-ffffff, #fff)
+
+// Tablets and narrow windows: the blade fits the screen next to the collapsed menu, both panels shrink.
+// Phones (below 768px) get the stacked layout from _modern-mobile.sass.
+@media (min-width: 768px) and (max-width: 1279px)
+    .blade .blade-content.__settings-unified
+        min-width: 0
+        width: calc(100vw - 96px)
+        max-width: 960px
+    .settings-tree-panel
+        width: 34%
+        min-width: 200px
+    .settings-properties-panel
+        min-width: 0
+
+// A setting without a display name shows its full key, a long word that must wrap instead of widening the panel
+.settings-properties-panel .settings-property-label
+    overflow-wrap: anywhere

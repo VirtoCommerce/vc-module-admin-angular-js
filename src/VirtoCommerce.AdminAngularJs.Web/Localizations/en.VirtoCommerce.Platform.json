@@ -1276,6 +1276,21 @@
       "restart-application-title": "Restart application",
       "terminate": "Terminate",
       "sessions-terminate-all": "Terminate all"
+    },
+    "captcha": {
+      "title": "Quick security check",
+      "text": "To protect the account, confirm that you are not a robot.",
+      "loading": "Loading the check…",
+      "load-error": "The check could not be loaded.",
+      "retry": "Try again",
+      "cancel": "Cancel",
+      "close": "Close",
+      "simulator-button": "I'm not a robot",
+      "simulator-note": "Test check: the platform uses the captcha simulator.",
+      "errors": {
+        "failed": "The security check was not passed. Please try again.",
+        "unavailable": "The security check is temporarily unavailable. Please try again in a few minutes."
+      }
     }
   },
   "permissions": {

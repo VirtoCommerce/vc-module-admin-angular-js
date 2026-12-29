@@ -1278,6 +1278,21 @@
       "restart-application-title": "Uruchom ponownie aplikację",
       "terminate": "Zakończ",
       "sessions-terminate-all": "Zakończ wszystkie"
+    },
+    "captcha": {
+      "title": "Szybka kontrola bezpieczeństwa",
+      "text": "Aby chronić konto, potwierdź, że nie jesteś robotem.",
+      "loading": "Ładowanie kontroli…",
+      "load-error": "Nie udało się załadować kontroli.",
+      "retry": "Spróbuj ponownie",
+      "cancel": "Anuluj",
+      "close": "Zamknij",
+      "simulator-button": "Nie jestem robotem",
+      "simulator-note": "Kontrola testowa: platforma używa symulatora captcha.",
+      "errors": {
+        "failed": "Kontrola bezpieczeństwa nie powiodła się. Spróbuj ponownie.",
+        "unavailable": "Kontrola bezpieczeństwa jest chwilowo niedostępna. Spróbuj ponownie za kilka minut."
+      }
     }
   },
   "permissions": {

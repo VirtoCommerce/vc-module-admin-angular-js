@@ -72,6 +72,11 @@ angular.module('platformWebApp')
 
                         function resolveSignInError(response) {
                             const status = response && response.status;
+                            const captchaError = resolveCaptchaError(response);
+
+                            if (captchaError) {
+                                return captchaError;
+                            }
 
                             if (status === 400) {
                                 const code = response.data && response.data.code;
@@ -93,6 +98,15 @@ angular.module('platformWebApp')
                             return $translate.instant('platform.blades.login.errors.unknown-error');
                         }
 
+                        function resolveCaptchaError(response) {
+                            const code = response && response.data && typeof response.data.code === 'string' ? response.data.code.toUpperCase() : null;
+
+                            if (code === 'CAPTCHA_UNAVAILABLE') {
+                                return $translate.instant('platform.captcha.errors.unavailable');
+                            }
+                            return code && code.indexOf('CAPTCHA_') === 0 ? $translate.instant('platform.captcha.errors.failed') : null;
+                        }
+
                         $scope.togglePassword = function () {
                             $scope.showPassword = !$scope.showPassword;
                         };
@@ -105,7 +119,7 @@ angular.module('platformWebApp')
                 url: '/forgotpassword',
                 templateUrl: '$(Platform)/Scripts/app/security/dialogs/forgotPasswordDialog.tpl.html',
                 data: { allowAnonymous: true },
-                controller: ['$scope', 'platformWebApp.authService', '$state', '$interval', function ($scope, authService, $state, $interval) {
+                controller: ['$scope', 'platformWebApp.authService', '$state', '$interval', '$translate', function ($scope, authService, $state, $interval, $translate) {
                     $scope.viewModel = {};
                     $scope.ok = function () {
                         $scope.isLoading = true;
@@ -123,11 +137,14 @@ angular.module('platformWebApp')
 
                         }, function (response) {
                             $scope.isLoading = false;
-                            $scope.errorMessage = response.data.message;
-                            if (!$scope.errors) {
-                                $scope.errors = [];
-                            }
-                            $scope.errors.push(response.data.message);
+                            const code = response.data && typeof response.data.code === 'string' ? response.data.code.toUpperCase() : '';
+                            const message = code.indexOf('CAPTCHA_') === 0
+                                ? $translate.instant(code === 'CAPTCHA_UNAVAILABLE' ? 'platform.captcha.errors.unavailable' : 'platform.captcha.errors.failed')
+                                : response.data.message;
+                            $scope.errorMessage = message;
+                            // A captcha refusal replaces earlier messages: the user can simply send the form again
+                            $scope.errors = code.indexOf('CAPTCHA_') === 0 || !$scope.errors ? [] : $scope.errors;
+                            $scope.errors.push(message);
                         });
                     };
                     $scope.close = function () {
