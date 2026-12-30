@@ -130,7 +130,7 @@ vc-build's `Compress` runs `npm ci` and `webpack:build` and packs `Content/` wit
 
 ```bash
 dotnet test
-node --test tests/VirtoCommerce.AdminAngularJs.Tests/Client/oauth-login.test.cjs tests/VirtoCommerce.AdminAngularJs.Tests/Client/plugin-loader.test.cjs
+node --test "tests/VirtoCommerce.AdminAngularJs.Tests/Client/*.test.cjs"
 ```
 
 ## Documentation
