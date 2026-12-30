@@ -139,7 +139,12 @@
 
     function resumeAngularBootstrap() {
         var ng = window.angular;
-        if (!ng || typeof ng.resumeBootstrap !== 'function') {
+        if (!ng) {
+            return;
+        }
+        if (typeof ng.resumeBootstrap !== 'function') {
+            // A hidden page delays the DOM ready callback, so cached plugins can load before AngularJS is ready to resume.
+            ng.resumeDeferredBootstrap = resumeAngularBootstrap;
             return;
         }
         // Defense in depth: if AngularJS already bootstrapped this element
